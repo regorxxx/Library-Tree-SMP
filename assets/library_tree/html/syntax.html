@@ -1,4 +1,4 @@
-<!DOCTYPE html> <!-- 02/11/26 -->
+<!DOCTYPE html> <!-- 30/11/26 -->
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
 
 <head>
@@ -126,7 +126,14 @@
 				</tr>
 				<tr>
 					<td> <em>$colour{normal,hover,selected}</em> </td>
-					<td> Sets different colours for parts of a line of text, see below for more info. </td>
+					<td>
+						Sets different colours for parts of a line of text.
+						<br><br>
+						All colours are optional, non defined ones are set to default. Colours apply after the $colour{...} code until another $colour{...} code or splitter (|) is found.
+						<br><br>
+						$colour{} can be used to reset all to default.
+						<br><br>Normal, hover and selected can either be r-g-b (0-255) or a highlight/dim indicator (+,-).
+					</td>
 					<td>
 						<em>
 							$colour{255-0-0}
@@ -136,6 +143,9 @@
 							<br>
 							<br>
 							$colour{,,+++}
+							<br>
+							<br>
+							$colour{,255-0-0,}
 						</em>
 					</td>
 					<td>
@@ -146,6 +156,9 @@
 						<br>
 						<br>
 						Sets selected colour to brightest, normal and hover colours to defaults.
+						<br>
+						<br>
+						Sets hover colour to red; normal and selected colours to defaults.
 					</td>
 				</tr>
 				<tr>
@@ -188,7 +201,7 @@
 				</tr>
 				<tr>
 					<td> <em>$sourcename</em> </td>
-					<td> Returns current source name for playlist sources. Special characters are already escaped.
+					<td> Returns current source name for playlist sources. Special characters are already escaped. <br><br> Note all names are shown per panel, not per node. i.e. it can not be used to retrieve an specific track's source, if tracking multiple playlists (use 'Multi-branch playlist view' instead).
 					<td>
 						<em>
 							%ARTIST%|%ALBUM%|%TITLE%$if($stricmp($sourcename,library viewer selection),, - %RATING%)
@@ -207,7 +220,7 @@
 				</tr>
 				<tr>
 					<td> <em>$sourcenameortype</em> </td>
-					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped.
+					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped. <br><br> See note above about names.
 					<td>
 						<em>
 							%ARTIST%|%ALBUM%|%TITLE%$if($stricmp($sourcenameortype,library),, - %RATING%)
@@ -642,21 +655,21 @@
 				</tr>
 				<tr>
 					<td> <em>$sourcename</em> </td>
-					<td> Returns current source name. It only works with playlist sources. Special characters are already escaped.
+					<td> Returns current source name. It only works with playlist sources. Special characters are already escaped. <br><br> Note all names are matched per panel, not per node. i.e. it can not be used to filter tracks sourced by an specific playlist, if tracking multiple playlists (use 'Multi-branch playlist view' instead).
 					<td>
 						<em>
 							"$stricmp($sourcename,library viewer selection)" MISSING OR %RATING% PRESENT
 						</em>
 					</td>
 					<td>
-						Example as filter or expresion in search box.
+						Example as filter or expression in search box.
 						<br>
 						Displays only rated tracks if active playlist is 'Library viewer selection', all tracks otherwise.
 					</td>
 				</tr>
 				<tr>
 					<td> <em>$sourcenameortype</em> </td>
-					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped.
+					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped. <br><br> See note above about names.
 					<td>
 						<em>
 							"$stricmp($sourcenameortype,library)" MISSING OR %RATING% PRESENT
@@ -1090,7 +1103,7 @@
 				</tr>
 				<tr>
 					<td> <em>$sourcename</em> </td>
-					<td> Returns current source name. It only works with playlist sources. Special characters are already escaped.
+					<td> Returns current source name. It only works with playlist sources. Special characters are already escaped. <br><br> Note all names are shown per panel, not per node. i.e. it can not be used to retrieve an specific track's source, if tracking multiple playlists (use 'Multi-branch playlist view' instead).
 					<td>
 						<em>
 							$if($strcmp($sourcename,library viewer selection),$harmonicmix{},)
@@ -1102,7 +1115,7 @@
 				</tr>
 				<tr>
 					<td> <em>$sourcenameortype</em> </td>
-					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped.
+					<td> Returns current source name for playlist sources or source type otherwise. Special characters are already escaped. <br><br> See note above about names.
 					<td>
 						<em>
 							$if($strcmp($sourcenameortype,library),$harmonicmix{},)
@@ -1675,7 +1688,7 @@
 						Returns current source name for playlist sources. Special characters are already escaped.
 						<br>
 						<br>
-						For multi-branch playlist views, the source name is the one corresponding to the specific node; without that setting, all of them are joined with commas (since there is no distintion to where the track is sourced from).
+						Along 'Multi-branch playlist view' setting, the source name is the one corresponding to the specific node; without that setting, all of them are joined with commas (since there is no distintion to where the track is sourced from).
 					</td>
 					<td>
 						<em>

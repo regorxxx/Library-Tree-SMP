@@ -1,5 +1,5 @@
 ﻿'use strict';
-//25/11/26
+//30/11/26
 
 /* global ui:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, lib:readable, popUpBox:readable, pluralize:readable, sync:readable, search:readable, timer:readable */
 /* global dropMask:readable, DT_RIGHT:readable, DT_CENTER:readable, DT_VCENTER:readable, DT_SINGLELINE:readable, DT_NOPREFIX:readable, DT_END_ELLIPSIS:readable, DT_CALCRECT:readable, DT_NOCLIP:readable, MK_CONTROL:readable */
@@ -311,10 +311,14 @@ class Panel {
 	processCustomTf(s, node) {
 		if (typeof s === 'string') {
 			const sourceType = this.getSourceType(this.getSourceIdxFromSettings());
-			const sourceParent = ['$sourcename', '$sourceid', '$sourceplaying'].some((w) => s.includes(w)) && !this.init && lib.playlistSourceRoot.length
-				? this.isBranchedPlaylistSource() && node
-					? pop.getPlaylistParent(node)
-					: lib.playlistSourceRoot
+			const sourceParent = ['$sourcename', '$sourceid', '$sourceplaying'].some((w) => s.includes(w))
+				? this.init
+					? this.getPlaylistSourceInfo()
+					: lib.playlistSourceRoot.length
+						? this.isBranchedPlaylistSource() && node
+							? pop.getPlaylistParent(node)
+							: lib.playlistSourceRoot
+						: null
 				: null;
 			const sourceName = s.includes('$sourcename') && sourceParent
 				? sourceParent.map((p) => p.name).join(', ')
@@ -2852,6 +2856,14 @@ class Panel {
 		}
 	}
 
+	getPlaylistSourceInfo() {
+		if (!this.init) { return lib.playlistSourceRoot; }
+		const playlistSourceIdx = this.getPlaylistSource();
+		return isArrayEqual(playlistSourceIdx, [-1])
+			? []
+			: playlistSourceIdx.map((prev, idx) => { return { idx, guid: plman.GetGUID(idx), name: plman.GetPlaylistName(idx) }; });
+	}
+
 	isActivePlaylistSource(fromProperty) {
 		return ppt.libSource === 0 && (fromProperty ? ppt.plsSource === 0 : isArrayEqual(this.getPlaylistSource(), [plman.ActivePlaylist]));
 	}
@@ -3108,10 +3120,9 @@ class Panel {
 		if (!pop.sel_items.length) { return '-N/A-'; }
 		try {
 			const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
-			const item = pop.tree[ix];
 			const handle = pop.getHandleList(void (0), [ix])[0];
-			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2**32-1));
-			let tf = this.processCustomTf(s, item).trim();
+			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2 ** 32 - 1));
+			let tf = this.processCustomTf(s).trim();
 			const sortMatches = /~#sort\d+/g.exec(tf) || [];
 			sortMatches.forEach((match) => {
 				tf += '$get(' + match + ')';
@@ -3143,21 +3154,21 @@ class Panel {
 
 	previewQuery(s, bSel = true) {
 		let out;
-		if (!pop.sel_items.length) { out = { handleList: null, match: '-N/A-' , count: '-N/A-', query: s }; }
+		if (!pop.sel_items.length) { out = { handleList: null, match: '-N/A-', count: '-N/A-', query: s }; }
 		try {
 			const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
 			const item = pop.tree[ix];
 			const handles = bSel ? pop.getHandleList() : this.list;
-			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2**32-1));
+			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2 ** 32 - 1));
 			let tf = this.processCustomTf(s, item).trim();
 			const sortMatches = /~#sort\d+/g.exec(tf) || [];
 			sortMatches.forEach((match) => {
 				tf += '$get(' + match + ')';
 			});
 			const found = fb.GetQueryItems(handles, tf);
-			out = { handleList: found, match: found.Count > 0 , count: found.Count, query: tf };
+			out = { handleList: found, match: found.Count > 0, count: found.Count, query: tf };
 		} catch (e) { // eslint-disable-line no-unused-vars
-			out = { handleList: null, match: '-N/A-' , count: '-N/A-', query: s };
+			out = { handleList: null, match: '-N/A-', count: '-N/A-', query: s };
 		}
 		return JSON.stringify(out);
 	}
