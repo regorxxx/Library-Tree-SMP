@@ -5,7 +5,7 @@
 /* global folders:readable, globTags:readable, soFeat:readable */
 /* global isArrayEqual:readable */
 /* global getFiles:readable, _deleteFolder:readable, _foldPath:readable, imgAllowedExt:readable, _isFile:readable, _createFolder:readable */
-/* global applyMask:readable, applyAsMask:readable, applyEffect:readable, applyEffectAsMaskEffect:readable, Effects:readable, BorderMode:readable, BlendMode:readable, BrushType:readable, BrushWrapMode: readable */
+/* global applyMask:readable, applyAsMask:readable, applyEffect:readable, applyEffectAsMaskEffect:readable, Effects:readable, BorderMode:readable, BlendMode:readable, BrushType:readable, BrushWrapMode: readable, createShapeMaskFrom:readable */
 /* global getStarPoints:readable, getHeartPoints:readable */
 /* global InterpolationMode:readable, SmoothingMode:readable, RotateFlipType:readable */
 
@@ -31,6 +31,7 @@ class Images {
 		this.saveSize = 250;
 		this.shadow = {}; // Regorxxx <- New art styles ->
 		this.shadowStub = {}; // Regorxxx <- New art styles ->
+		this.shadowMap = new Map(); // Regorxxx <- New art styles | Support shaped shadows for transparencies ->
 		this.start = 0;
 		this.toSave = [];
 		this.zooming = false;
@@ -110,13 +111,13 @@ class Images {
 		// Regorxxx <- Code cleanup | External integration | Custom TF art | Effect per art type | Image border setting
 		/** @type {ArtType[]} */
 		this.art = [
-			{ idx: 0, type: 'Front', cacheName: 'front', lines: 2, style: 'imgStyleFront', reflection: 'imgFrontRefl', reflectionStyle: 'imgFrontReflStyle', reflectionRoot: 'imgFrontReflRoot', border: 'imgFrontBorder', shadow: 'imgFrontShadow', mute: 'imgFrontMute', edgeGlow: 'imgFrontEdgeGlow', bloom: 'imgFrontBloom', blur: 'imgFrontBlur', vignette: 'imgFrontVignette', grayScale: 'imgFrontGrayScale', hoverZoom: 'imgFrontHoverZoom', perspective: 'imgFrontPerspective', sleeve: 'imgFrontSleeve', trim: false, showMenu: 'Show Albums', switchIdx: [4, 5] },
-			{ idx: 1, type: 'Back', cacheName: 'back', lines: 2, style: 'imgStyleBack', reflection: 'imgBackRefl', reflectionStyle: 'imgBackReflStyle', reflectionRoot: 'imgBackReflRoot', border: 'imgBackBorder', shadow: 'imgBackShadow', mute: 'imgBackMute', edgeGlow: 'imgBackEdgeGlow', bloom: 'imgBackBloom', blur: 'imgBackBlur', vignette: 'imgBackVignette', grayScale: 'imgBackGrayScale', hoverZoom: 'imgBackHoverZoom', perspective: 'imgBackPerspective', sleeve: 'imgBackSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
-			{ idx: 2, type: 'Disc', cacheName: 'disc', lines: 2, style: 'imgStyleDisc', reflection: 'imgDiscRefl', reflectionStyle: 'imgDiscReflStyle', reflectionRoot: 'imgDiscReflRoot', border: 'imgDiscBorder', shadow: 'imgDiscShadow', mute: 'imgDiscMute', edgeGlow: 'imgDiscEdgeGlow', bloom: 'imgDiscBloom', blur: 'imgDiscBlur', vignette: 'imgDiscVignette', grayScale: 'imgDiscGrayScale', hoverZoom: 'imgDiscHoverZoom', perspective: 'imgDiscPerspective', sleeve: 'imgDiscSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
-			{ idx: 3, type: 'Icon', cacheName: 'icon', lines: 1, style: 'imgStyleIcon', reflection: 'imgIconRefl', reflectionStyle: 'imgIconReflStyle', reflectionRoot: 'imgIconReflRoot', border: 'imgIconBorder', shadow: 'imgIconShadow', mute: 'imgIconMute', edgeGlow: 'imgIconEdgeGlow', bloom: 'imgIconBloom', blur: 'imgIconBlur', vignette: 'imgIconVignette', grayScale: 'imgIconGrayScale', hoverZoom: 'imgIconHoverZoom', perspective: 'imgIconPerspective', sleeve: 'imgIconSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
-			{ idx: 4, type: 'Artist', cacheName: 'artist', lines: 1, style: 'imgStyleArtist', reflection: 'imgArtistRefl', reflectionStyle: 'imgArtistReflStyle', reflectionRoot: 'imgArtistReflRoot', border: 'imgArtistBorder', shadow: 'imgArtistShadow', mute: 'imgArtistMute', edgeGlow: 'imgArtistEdgeGlow', bloom: 'imgArtistBloom', blur: 'imgArtistBlur', vignette: 'imgArtistVignette', grayScale: 'imgArtistGrayScale', hoverZoom: 'imgArtistHoverZoom', perspective: 'imgArtistPerspective', sleeve: 'imgArtistSleeve', trim: true, showMenu: 'Show Artists', switchIdx: [0, 5] },
-			{ idx: 5, type: 'File (by Tf) [1]', name: (folderView) => ppt.albumArtTf1Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf1' : 'viewtf1', lines: 1, style: 'imgStyleTf1', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf1ReflStyle', reflectionRoot: 'imgTf1ReflRoot', border: 'imgTf1Border', shadow: 'imgTf1Shadow', mute: 'imgTf1Mute', edgeGlow: 'imgTf1EdgeGlow', bloom: 'imgTf1Bloom', blur: 'imgTf1Blur', vignette: 'imgTf1Vignette', grayScale: 'imgTf1GrayScale', hoverZoom: 'imgTf1HoverZoom', perspective: 'imgTf1Perspective', sleeve: 'imgTf1Sleeve', tf: (folderView) => folderView ? 'albumArtTf1Folder' : 'albumArtTf1View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] },
-			{ idx: 6, type: 'File (by Tf) [2]', name: (folderView) => ppt.albumArtTf2Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf2' : 'viewtf2', lines: 1, style: 'imgStyleTf2', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf2ReflStyle', reflectionRoot: 'imgTf2ReflRoot', border: 'imgTf2Border', shadow: 'imgTf2Shadow', mute: 'imgTf2Mute', edgeGlow: 'imgTf2EdgeGlow', bloom: 'imgTf2Bloom', blur: 'imgTf2Blur', vignette: 'imgTf2Vignette', grayScale: 'imgTf2GrayScale', hoverZoom: 'imgTf2HoverZoom', perspective: 'imgTf2Perspective', sleeve: 'imgTf2Sleeve', tf: (folderView) => folderView ? 'albumArtTf2Folder' : 'albumArtTf2View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] }
+			{ idx: 0, type: 'Front', cacheName: 'front', lines: 2, style: 'imgStyleFront', reflection: 'imgFrontRefl', reflectionStyle: 'imgFrontReflStyle', reflectionRoot: 'imgFrontReflRoot', border: 'imgFrontBorder', shadow: 'imgFrontShadow', shadowComplex: 'imgFrontShadowComplex', mute: 'imgFrontMute', edgeGlow: 'imgFrontEdgeGlow', bloom: 'imgFrontBloom', blur: 'imgFrontBlur', vignette: 'imgFrontVignette', grayScale: 'imgFrontGrayScale', hoverZoom: 'imgFrontHoverZoom', perspective: 'imgFrontPerspective', sleeve: 'imgFrontSleeve', trim: false, showMenu: 'Show Albums', switchIdx: [4, 5] },
+			{ idx: 1, type: 'Back', cacheName: 'back', lines: 2, style: 'imgStyleBack', reflection: 'imgBackRefl', reflectionStyle: 'imgBackReflStyle', reflectionRoot: 'imgBackReflRoot', border: 'imgBackBorder', shadow: 'imgBackShadow', shadowComplex: 'imgBackShadowComplex', mute: 'imgBackMute', edgeGlow: 'imgBackEdgeGlow', bloom: 'imgBackBloom', blur: 'imgBackBlur', vignette: 'imgBackVignette', grayScale: 'imgBackGrayScale', hoverZoom: 'imgBackHoverZoom', perspective: 'imgBackPerspective', sleeve: 'imgBackSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
+			{ idx: 2, type: 'Disc', cacheName: 'disc', lines: 2, style: 'imgStyleDisc', reflection: 'imgDiscRefl', reflectionStyle: 'imgDiscReflStyle', reflectionRoot: 'imgDiscReflRoot', border: 'imgDiscBorder', shadow: 'imgDiscShadow', shadowComplex: 'imgDiscShadowComplex', mute: 'imgDiscMute', edgeGlow: 'imgDiscEdgeGlow', bloom: 'imgDiscBloom', blur: 'imgDiscBlur', vignette: 'imgDiscVignette', grayScale: 'imgDiscGrayScale', hoverZoom: 'imgDiscHoverZoom', perspective: 'imgDiscPerspective', sleeve: 'imgDiscSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
+			{ idx: 3, type: 'Icon', cacheName: 'icon', lines: 1, style: 'imgStyleIcon', reflection: 'imgIconRefl', reflectionStyle: 'imgIconReflStyle', reflectionRoot: 'imgIconReflRoot', border: 'imgIconBorder', shadow: 'imgIconShadow', shadowComplex: 'imgIconShadowComplex', mute: 'imgIconMute', edgeGlow: 'imgIconEdgeGlow', bloom: 'imgIconBloom', blur: 'imgIconBlur', vignette: 'imgIconVignette', grayScale: 'imgIconGrayScale', hoverZoom: 'imgIconHoverZoom', perspective: 'imgIconPerspective', sleeve: 'imgIconSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
+			{ idx: 4, type: 'Artist', cacheName: 'artist', lines: 1, style: 'imgStyleArtist', reflection: 'imgArtistRefl', reflectionStyle: 'imgArtistReflStyle', reflectionRoot: 'imgArtistReflRoot', border: 'imgArtistBorder', shadow: 'imgArtistShadow', shadowComplex: 'imgArtistShadowComplex', mute: 'imgArtistMute', edgeGlow: 'imgArtistEdgeGlow', bloom: 'imgArtistBloom', blur: 'imgArtistBlur', vignette: 'imgArtistVignette', grayScale: 'imgArtistGrayScale', hoverZoom: 'imgArtistHoverZoom', perspective: 'imgArtistPerspective', sleeve: 'imgArtistSleeve', trim: true, showMenu: 'Show Artists', switchIdx: [0, 5] },
+			{ idx: 5, type: 'File (by Tf) [1]', name: (folderView) => ppt.albumArtTf1Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf1' : 'viewtf1', lines: 1, style: 'imgStyleTf1', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf1ReflStyle', reflectionRoot: 'imgTf1ReflRoot', border: 'imgTf1Border', shadow: 'imgTf1Shadow', shadowComplex: 'imgTf1ShadowComplex', mute: 'imgTf1Mute', edgeGlow: 'imgTf1EdgeGlow', bloom: 'imgTf1Bloom', blur: 'imgTf1Blur', vignette: 'imgTf1Vignette', grayScale: 'imgTf1GrayScale', hoverZoom: 'imgTf1HoverZoom', perspective: 'imgTf1Perspective', sleeve: 'imgTf1Sleeve', tf: (folderView) => folderView ? 'albumArtTf1Folder' : 'albumArtTf1View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] },
+			{ idx: 6, type: 'File (by Tf) [2]', name: (folderView) => ppt.albumArtTf2Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf2' : 'viewtf2', lines: 1, style: 'imgStyleTf2', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf2ReflStyle', reflectionRoot: 'imgTf2ReflRoot', border: 'imgTf2Border', shadow: 'imgTf2Shadow', shadowComplex: 'imgTf2ShadowComplex', mute: 'imgTf2Mute', edgeGlow: 'imgTf2EdgeGlow', bloom: 'imgTf2Bloom', blur: 'imgTf2Blur', vignette: 'imgTf2Vignette', grayScale: 'imgTf2GrayScale', hoverZoom: 'imgTf2HoverZoom', perspective: 'imgTf2Perspective', sleeve: 'imgTf2Sleeve', tf: (folderView) => folderView ? 'albumArtTf2Folder' : 'albumArtTf2View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] }
 		];
 
 		this.useD2D = window.DrawMode === 1 && typeof Effects !== 'undefined';
@@ -230,7 +231,7 @@ class Images {
 	}
 	/** @typedef {{idx: number, type: string, itemKey: '', isCount: boolean, tf: FbTitleFormat}} Overlay */
 	/** @typedef {{idx: number, type: string, mask: string | void, border: string, shadow: string, collageLine: boolean, centerLabel: boolean, centerTrackCount: boolean, overlayOffsetV: number, overlayOffsetH: number, fillBg: boolean, collageCondense: number}} Style */
-	/** @typedef {{idx: number, type: string, name?: string | (folderView: boolean) => string, cacheName: string | (folderView: boolean) => string, lines: number, style: string, reflection: string, reflectionStyle: string, reflectionRoot: string, border: string, shadow: string, mute: string, bloom: string, blur: string, vignette: string, grayScale: string, hoverZoom: string, perspective: string, sleeve: string, tf?: string | (folderView: boolean) => string, trim: boolean, showMenu: string, switchIdx: number[]}} ArtType */
+	/** @typedef {{idx: number, type: string, name?: string | (folderView: boolean) => string, cacheName: string | (folderView: boolean) => string, lines: number, style: string, reflection: string, reflectionStyle: string, reflectionRoot: string, border: string, shadow: string, shadowComplex: string, mute: string, bloom: string, blur: string, vignette: string, grayScale: string, hoverZoom: string, perspective: string, sleeve: string, tf?: string | (folderView: boolean) => string, trim: boolean, showMenu: string, switchIdx: number[]}} ArtType */
 
 	// Methods
 
@@ -282,20 +283,20 @@ class Images {
 
 	// Regorxxx <- Code cleanup | External integration | Custom TF art | Effect per art type | Art profiler
 	formatArt(a, folderView) {
-		/** @type {{idx: number, type: string, name:string, cacheName: string, lines: number, style: number, reflection: boolean, reflectionStyle: number, reflectionRoot: boolean, border: boolean, shadow: boolean, mute: boolean, bloom: boolean, blur: boolean, vignette: boolean, grayScale: boolean, hoverZoom: boolean, perspective:boolean, tf: string, trim: boolean, showMenu: string, switchIdx: number[]}} */
+		/** @type {{idx: number, type: string, name:string, cacheName: string, lines: number, style: number, reflection: boolean, reflectionStyle: number, reflectionRoot: boolean, border: boolean, shadow: boolean, shadowComplex: boolean, mute: boolean, bloom: boolean, blur: boolean, vignette: boolean, grayScale: boolean, hoverZoom: boolean, perspective:boolean, tf: string, trim: boolean, showMenu: string, switchIdx: number[]}} */
 		const copy = { ...a };
 		if (typeof copy.cacheName === 'function') { copy.cacheName = copy.cacheName(folderView); }
 		if (typeof copy.tf === 'function') { copy.tf = ppt[copy.tf(folderView)]; }
 		if (typeof copy.name === 'function') { copy.name = copy.name(folderView); }
 		if (!Object.hasOwn(copy, 'name') || !copy.name) { copy.name = copy.type; }
 		['switchIdx'].forEach((k) => copy[k] = [...copy[k]]);
-		['style', 'reflection', 'reflectionStyle', 'reflectionRoot', 'border', 'shadow', 'mute', 'edgeGlow', 'bloom', 'blur', 'vignette', 'grayScale', 'hoverZoom', 'perspective', 'sleeve'].forEach((k) => copy[k] = ppt[copy[k]]);
+		['style', 'reflection', 'reflectionStyle', 'reflectionRoot', 'border', 'shadow', 'shadowComplex', 'mute', 'edgeGlow', 'bloom', 'blur', 'vignette', 'grayScale', 'hoverZoom', 'perspective', 'sleeve'].forEach((k) => copy[k] = ppt[copy[k]]);
 		if (window.DrawMode !== 1) { copy.perspective = false; }
 		return copy;
 	}
 
 	disableArtEffects(a) {
-		['style', 'reflection', 'reflectionRoot', 'border', 'shadow', 'mute', 'edgeGlow', 'bloom', 'blur', 'vignette', 'grayScale', 'hoverZoom', 'perspective', 'sleeve'].forEach((k) => a[k] = false);
+		['style', 'reflection', 'reflectionRoot', 'border', 'shadow', 'shadowComplex', 'mute', 'edgeGlow', 'bloom', 'blur', 'vignette', 'grayScale', 'hoverZoom', 'perspective', 'sleeve'].forEach((k) => a[k] = false);
 		return a;
 	}
 
@@ -1305,7 +1306,7 @@ class Images {
 		// Regorxxx ->
 		const { pos } = effects.perspective ? this.getPerspectiveCoords(coords) : { pos: { hv: 'middle' } };
 		if (pos.hv === 'middle') {
-			if (effects.shadow) { this.drawStyleShadow(gr, style, { ...coords, x: coords.x - offsetX }); }
+			if (effects.shadow) { this.drawStyleShadow(gr, art, style, image, { ...coords, x: coords.x - offsetX }); }
 			if (effects.reflection) { this.drawReflection(gr, art, image, coords); }
 		}
 		gr.SetInterpolationMode(effects.hover ? InterpolationMode.HighQualityBicubic : InterpolationMode.NearestNeighbor);
@@ -1999,8 +2000,26 @@ class Images {
 		}
 	}
 
-	drawStyleShadow(gr, style, coords) {
-		if (this.style.dropShadow && this.shadow[style.shadow]) {
+	drawStyleShadow(gr, art, style, img, coords) {
+		// Regorxxx <- Support shaped shadows for transparencies
+		if (art.shadowComplex && this.style.dropShadow && this.shadow[style.shadow]) {
+			if (!this.shadowMap.has(img) && img.HasTransparency && img.HasTransparency()) {
+				const shadow = this.shadow[style.shadow].Clone(0, 0, this.shadow[style.shadow].Width, this.shadow[style.shadow].Height);
+				const mask = createShapeMaskFrom(img.Resize(shadow.Width, shadow.Height));
+				mask.ApplyMask(shadow);
+				mask.StackBlur(5);
+				this.shadowMap.set(img, mask);
+			}
+		}
+		if (this.shadowMap.has(img)) {
+			const shadow = this.shadowMap.get(img);
+			const offsetX = this.im.w * 0.01;
+			const offsetY = this.im.w * 0.008;
+			const w = coords.w + offsetX;
+			const h = coords.h + offsetY;
+			gr.DrawImage(shadow, coords.x + offsetX, coords.y + offsetY, w, h, 0, 0, shadow.Width, shadow.Height, 0, 128);
+		// Regorxxx ->
+		} else if (this.style.dropShadow && this.shadow[style.shadow]) {
 			const shadow = this.shadow[style.shadow];
 			const h = shadow.Height - (this.im.w - coords.h) * 1.15;
 			const w = shadow.Width - (this.im.w - coords.w) * 1.15;

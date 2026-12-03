@@ -1,5 +1,5 @@
 ﻿'use strict';
-//19/11/26
+//02/12/26
 
 /* global $:readable */
 /* global folders:readable */ // helpers\helpers_xxx.js
@@ -270,7 +270,7 @@ let properties = [
 	['Image Style [TF-1] Regular-0 Auto-Fill-1 Circular-2', 2, 'imgStyleTf1'],
 	['Image Style [TF-2] Regular-0 Auto-Fill-1 Circular-2', 2, 'imgStyleTf2'],
 	// Regorxxx ->
-	// Regorxxx <- Effect per art type | Image border setting | Custom TF art
+	// Regorxxx <- Effect per art type | Image border setting | Custom TF art | Support shaped shadows for transparencies
 	['Image Reflection [Front]', false, 'imgFrontRefl'],
 	['Image Reflection [Back]', false, 'imgBackRefl'],
 	['Image Reflection [Disc]', false, 'imgDiscRefl'],
@@ -306,6 +306,13 @@ let properties = [
 	['Image Shadow [Artist]', false, 'imgArtistShadow'],
 	['Image Shadow [TF-1]', false, 'imgTf1Shadow'],
 	['Image Shadow [TF-2]', false, 'imgTf2Shadow'],
+	['Image Shadow Complex [Front]', false, 'imgFrontShadowComplex'],
+	['Image Shadow Complex [Back]', false, 'imgBackShadowComplex'],
+	['Image Shadow Complex [Disc]', false, 'imgDiscShadowComplex'],
+	['Image Shadow Complex [Icon]', false, 'imgIconShadowComplex'],
+	['Image Shadow Complex [Artist]', false, 'imgArtistShadowComplex'],
+	['Image Shadow Complex [TF-1]', false, 'imgTf1ShadowComplex'],
+	['Image Shadow Complex [TF-2]', false, 'imgTf2ShadowComplex'],
 	['Image Mute [Front]', false, 'imgFrontMute'],
 	['Image Mute [Back]', false, 'imgBackMute'],
 	['Image Mute [Disc]', false, 'imgDiscMute'],
