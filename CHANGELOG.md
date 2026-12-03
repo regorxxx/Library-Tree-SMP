@@ -103,6 +103,7 @@
 - Quicksetup: fixed bug, on original script, related to 'Quick Setup: Artist Photos [Labels Right]' preset using View by folder structure instead of an artist view.
 - Search: fixed bug, on original script. related to sorting while any search is active using 'View by Folder Structure'. If library items were added or moved, new items would appear at the top of the list and/or with sorting reversed. Previous fixes did not cover all cases, since it seems there was an error on original binary insert logic which has been unnoticed for years. See [Issue 3](https://github.com/regorxxx/Library-Tree-SMP/issues/3).
 - HTML: fixed bug, on original script, where panel crashed after changing node style to 'Squares'. See [here](https://hydrogenaudio.org/index.php/topic,129076.msg1088877.html#msg1088877).
+- HTML: fixed Custom Color input error in some situations due to to optimization on [2.0.0](#200---2025-09-20). See [here](https://hydrogenaudio.org/index.php/topic,129076.msg1091948.html#msg1091948).
 - Presets: $viewname and $filtername not triggering rule changes on filters using them.
 - External integration: fixed 'Library-Tree-SMP: quicksearch' and 'Library-Tree-SMP: search' commands not working.
 - Search: fixed regexp expressions not working due to changes on [3.0.0](#300---2026-08-24).
