@@ -448,6 +448,14 @@ class Images {
 				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
 			);
 		}
+		if (this.artProfiler.HasCheckPoint('drawArt') && !this.artProfiler.HasCheckPointPrintInterval('drawArt')) {
+			this.artProfiler.CheckPointPrintInterval(
+				10000, 'drawArt',
+				' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
+				{ bAverage: true, bPerInterval: true, bOnVisible: true },
+				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
+			);
+		}
 	}
 	// Regorxxx ->
 
@@ -1299,6 +1307,10 @@ class Images {
 	}
 
 	drawArt(gr, art, style, image, coords, effects) {
+		if (ppt.logArtProfiler) {
+			this.createArtProfiler();
+			this.artProfiler.CheckPoint('drawArt');
+		} else { this.clearArtProfiler(); }
 		const offsetX = art.reflection && art.reflectionStyle === 0 ? this.bor.pad / 4 : 0;
 		// Regorxxx <- Zoom hover effect
 		if (effects.hover) {
@@ -1317,6 +1329,10 @@ class Images {
 		gr.SetInterpolationMode();
 		if (pos.hv === 'middle') {
 			if (effects.border) { this.drawStyleBorder(gr, style, { ...coords, x: coords.x - offsetX }); } // Regorxxx <- Image border setting | Effect per art type ->
+		}
+		if (ppt.logArtProfiler) {
+			this.artProfiler.CheckPointStep('drawArt');
+			this.printArtProfiler();
 		}
 		return coords;
 	};
