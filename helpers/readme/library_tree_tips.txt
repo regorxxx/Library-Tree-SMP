@@ -5,10 +5,29 @@ unused can be hidden at 'More settings' to clean-up the menus.
 
 • Remember separators may be added to submenus as needed.
 
-• To display emojis, D2D draw mode is required (enabled by
-default in JSplitter). Check properties panel.
+• To display emojis, D2D draw mode is required (enabled by default in
+JSplitter) and an appropriate font.
+
+• Emoji fallback font is used to display flags and other emojis at
+statistics columns.
 
 Album art:
 ------------------
-• You can use special variables like $front to use specific art types
-on some branches or nodes.
+• You can use special variables like $front at view TF to retrieve
+specific art types on some branches or nodes.
+
+• Images with transparent background require 'Maintain transparencies'
+at album art settings to be enabled. After changing this setting cache
+should be cleaned up to ensure all items follow it.
+
+Playlist manager:
+------------------
+• Panel can be used as full-fledged playlist manager by tracking all
+playlists as source.
+
+• Use 'View\Multi-branch playlist view' to display tracks separated
+by playlist name. It will also add new menu entries at contextual
+menus.
+
+• Use 'Sorting\By Playlist idx' to respect original sorting as shown
+on playlist, using the view TF only for display purposes.
