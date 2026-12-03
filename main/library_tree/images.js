@@ -1,5 +1,5 @@
 ﻿'use strict';
-//28/11/26
+//02/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, $:readable, vk:readable, sbar:readable, pop:readable, pluralize:readable, lib:readable */
 /* global folders:readable, globTags:readable, soFeat:readable */
@@ -113,7 +113,7 @@ class Images {
 			{ idx: 0, type: 'Front', cacheName: 'front', lines: 2, style: 'imgStyleFront', reflection: 'imgFrontRefl', reflectionStyle: 'imgFrontReflStyle', reflectionRoot: 'imgFrontReflRoot', border: 'imgFrontBorder', shadow: 'imgFrontShadow', mute: 'imgFrontMute', edgeGlow: 'imgFrontEdgeGlow', bloom: 'imgFrontBloom', blur: 'imgFrontBlur', vignette: 'imgFrontVignette', grayScale: 'imgFrontGrayScale', hoverZoom: 'imgFrontHoverZoom', perspective: 'imgFrontPerspective', sleeve: 'imgFrontSleeve', trim: false, showMenu: 'Show Albums', switchIdx: [4, 5] },
 			{ idx: 1, type: 'Back', cacheName: 'back', lines: 2, style: 'imgStyleBack', reflection: 'imgBackRefl', reflectionStyle: 'imgBackReflStyle', reflectionRoot: 'imgBackReflRoot', border: 'imgBackBorder', shadow: 'imgBackShadow', mute: 'imgBackMute', edgeGlow: 'imgBackEdgeGlow', bloom: 'imgBackBloom', blur: 'imgBackBlur', vignette: 'imgBackVignette', grayScale: 'imgBackGrayScale', hoverZoom: 'imgBackHoverZoom', perspective: 'imgBackPerspective', sleeve: 'imgBackSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
 			{ idx: 2, type: 'Disc', cacheName: 'disc', lines: 2, style: 'imgStyleDisc', reflection: 'imgDiscRefl', reflectionStyle: 'imgDiscReflStyle', reflectionRoot: 'imgDiscReflRoot', border: 'imgDiscBorder', shadow: 'imgDiscShadow', mute: 'imgDiscMute', edgeGlow: 'imgDiscEdgeGlow', bloom: 'imgDiscBloom', blur: 'imgDiscBlur', vignette: 'imgDiscVignette', grayScale: 'imgDiscGrayScale', hoverZoom: 'imgDiscHoverZoom', perspective: 'imgDiscPerspective', sleeve: 'imgDiscSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
-			{ idx: 3, type: 'Icon', cacheName: 'icon', lines: 1, style: 'imgStyleIcon', reflection: 'imgIconRefl', reflectionStyle: 'imgIconReflStyle', reflectionRoot: 'imgIconReflRoot', border: 'imgIconBorder', shadow: 'Shadow', mute: 'imgIconMute', edgeGlow: 'imgIconEdgeGlow', bloom: 'imgIconBloom', blur: 'imgIconBlur', vignette: 'imgIconVignette', grayScale: 'imgIconGrayScale', hoverZoom: 'imgIconHoverZoom', perspective: 'imgIconPerspective', sleeve: 'imgIconSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
+			{ idx: 3, type: 'Icon', cacheName: 'icon', lines: 1, style: 'imgStyleIcon', reflection: 'imgIconRefl', reflectionStyle: 'imgIconReflStyle', reflectionRoot: 'imgIconReflRoot', border: 'imgIconBorder', shadow: 'imgIconShadow', mute: 'imgIconMute', edgeGlow: 'imgIconEdgeGlow', bloom: 'imgIconBloom', blur: 'imgIconBlur', vignette: 'imgIconVignette', grayScale: 'imgIconGrayScale', hoverZoom: 'imgIconHoverZoom', perspective: 'imgIconPerspective', sleeve: 'imgIconSleeve', trim: true, showMenu: 'Show Albums', switchIdx: [4, 5] },
 			{ idx: 4, type: 'Artist', cacheName: 'artist', lines: 1, style: 'imgStyleArtist', reflection: 'imgArtistRefl', reflectionStyle: 'imgArtistReflStyle', reflectionRoot: 'imgArtistReflRoot', border: 'imgArtistBorder', shadow: 'imgArtistShadow', mute: 'imgArtistMute', edgeGlow: 'imgArtistEdgeGlow', bloom: 'imgArtistBloom', blur: 'imgArtistBlur', vignette: 'imgArtistVignette', grayScale: 'imgArtistGrayScale', hoverZoom: 'imgArtistHoverZoom', perspective: 'imgArtistPerspective', sleeve: 'imgArtistSleeve', trim: true, showMenu: 'Show Artists', switchIdx: [0, 5] },
 			{ idx: 5, type: 'File (by Tf) [1]', name: (folderView) => ppt.albumArtTf1Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf1' : 'viewtf1', lines: 1, style: 'imgStyleTf1', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf1ReflStyle', reflectionRoot: 'imgTf1ReflRoot', border: 'imgTf1Border', shadow: 'imgTf1Shadow', mute: 'imgTf1Mute', edgeGlow: 'imgTf1EdgeGlow', bloom: 'imgTf1Bloom', blur: 'imgTf1Blur', vignette: 'imgTf1Vignette', grayScale: 'imgTf1GrayScale', hoverZoom: 'imgTf1HoverZoom', perspective: 'imgTf1Perspective', sleeve: 'imgTf1Sleeve', tf: (folderView) => folderView ? 'albumArtTf1Folder' : 'albumArtTf1View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] },
 			{ idx: 6, type: 'File (by Tf) [2]', name: (folderView) => ppt.albumArtTf2Name.split('|')[folderView ? 1 : 0], cacheName: (folderView) => folderView ? 'foldertf2' : 'viewtf2', lines: 1, style: 'imgStyleTf2', reflection: 'imgTfRefl1', reflectionStyle: 'imgTf2ReflStyle', reflectionRoot: 'imgTf2ReflRoot', border: 'imgTf2Border', shadow: 'imgTf2Shadow', mute: 'imgTf2Mute', edgeGlow: 'imgTf2EdgeGlow', bloom: 'imgTf2Bloom', blur: 'imgTf2Blur', vignette: 'imgTf2Vignette', grayScale: 'imgTf2GrayScale', hoverZoom: 'imgTf2HoverZoom', perspective: 'imgTf2Perspective', sleeve: 'imgTf2Sleeve', tf: (folderView) => folderView ? 'albumArtTf2Folder' : 'albumArtTf2View', trim: true, showMenu: 'Show Art (Tf)', switchIdx: [0, 4] }
@@ -295,7 +295,7 @@ class Images {
 	}
 
 	disableArtEffects(a) {
-		['reflection', 'border', 'shadow', 'mute', 'bloom', 'blur', 'vignette', 'grayScale'].forEach((k) => a[k] = false);
+		['style', 'reflection', 'reflectionRoot', 'border', 'shadow', 'mute', 'edgeGlow', 'bloom', 'blur', 'vignette', 'grayScale', 'hoverZoom', 'perspective', 'sleeve'].forEach((k) => a[k] = false);
 		return a;
 	}
 
@@ -2055,12 +2055,16 @@ class Images {
 			gr.DrawImage(shadow, x, y, shadow.Width, shadow.Height, 0, 0, shadow.Width, shadow.Height);
 		} else if (this.style.dropGradStub) {
 			switch (style.shadow) {
+				case 'cd':
+				case 'vinyl':
 				case 'circular': {
 					gr.SetSmoothingMode(SmoothingMode.AntiAlias);
 					gr.DrawEllipse(x, y, w, h, 4 * $.scale, $.RGBA(0, 0, 0, 32));
 					gr.SetSmoothingMode();
 					break;
 				}
+				case 'stareffect':
+				case 'staroutline':
 				case 'star': {
 					w += 1;
 					gr.SetSmoothingMode(SmoothingMode.AntiAlias);
@@ -2502,7 +2506,7 @@ class Images {
 
 	getImg(key) {
 		const o = this.cache[key];
-		if (!o || o.img == 'called') return void (0);
+		if (!o || o.img == 'called') { return void (0); }
 		o.accessed = ++this.accessed;
 		return o.img;
 	}
@@ -3236,7 +3240,7 @@ class Images {
 				}
 			};
 			const caption = 'Reset All Images';
-			const prompt = 'This action resets the library tree thumbnail disk cache\n\nContinue?';
+			const prompt = 'This action resets the thumbnail disk cache.\n\nContinue?';
 			$.okCancelPopup(caption, prompt, continue_confirmation, 'yesNo'); // Regorxxx <- Native themed popups | Code cleanup ->
 			return;
 		}
