@@ -1,5 +1,5 @@
 ﻿'use strict';
-//02/12/26
+//03/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, $:readable, vk:readable, sbar:readable, pop:readable, pluralize:readable, lib:readable */
 /* global folders:readable, globTags:readable, soFeat:readable */
@@ -387,7 +387,7 @@ class Images {
 			const artProm = await utils.GetAlbumArtAsyncV2(0, handle, art.idx, false);
 			result.path = artProm.path;
 			result.image = artProm.image;
-			result.ext = this.getCacheFileExt(result.path);
+			result.ext = this.getCacheFileExt(result.path, artProm.path === handle.Path ? result.image : null); // Pass embedded images
 		}
 		if (result.path && !result.image) {
 			console.log(window.ScriptInfo.Name + ': ' + result.path + ' -> ' + 'Non valid or unsupported image'); // Regorxxx <- Art logging ->
@@ -455,8 +455,14 @@ class Images {
 		return ppt.albumArtDiskCacheAlpha && this.isTransparentExt(utils.SplitFilePath(fileName)[2]) ? 'image/png' : 'image/jpeg';
 	}
 
-	getCacheFileExt(fileName) {
-		return ppt.albumArtDiskCacheAlpha && this.isTransparentExt(utils.SplitFilePath(fileName)[2]) ? '.png' : '.jpg';
+	getCacheFileExt(fileName, img) {
+		return ppt.albumArtDiskCacheAlpha
+			? this.isTransparentExt(utils.SplitFilePath(fileName)[2])
+				? '.png'
+				: img && img.HasTransparency && img.HasTransparency()
+					? '.png'
+					: '.jpg'
+			: '.jpg';
 	}
 
 	isTransparentExt(ext) {
