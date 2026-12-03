@@ -2913,7 +2913,7 @@
 			function getTableData(id) {
 				var cells = [];
 				var columnCount = 0;
-				var labels, headers, items, n, menId;
+				var labels, headers, items, n, name, menId;
 				switch (id) {
 					case 'imageFormat':
 						var imgStylesIdLen = imgTableStylesId.length;
@@ -2972,6 +2972,7 @@
 						}
 						for (j = 2; j < imgTableEffectsLen; j++) {
 							items[j] = [];
+							name = imgTableEffects[j];
 							for (i = 0; i < imgTableEffectsId[j].length; i++) {
 								n = imgTableEffectsId[j][i];
 								if (i < imgStylesIdLen) {
@@ -2980,7 +2981,7 @@
 									items[j].push('');
 								}
 								if (i == imgStylesIdLen - 1) {
-									items[j].push('<div style="padding-left:0.46em; text-align:left">' + imgTableEffects[j] + '</div>');
+									items[j].push('<div style="padding-left:0.46em; text-align:left">' + name + '</div>');
 									cells.push(items[j]);
 								}
 							}
@@ -3971,12 +3972,22 @@
 				'imgFrontRefl', 'imgBackRefl', 'imgDiscRefl', 'imgIconRefl', 'imgArtistRefl', 'imgTf1Refl', 'imgTf2Refl',
 				'imgFrontReflRoot', 'imgBackReflRoot', 'imgDiscReflRoot', 'imgIconReflRoot', 'imgArtistReflRoot', 'imgTf1ReflRoot', 'imgTf2ReflRoot'
 			];
-			var showRefl = false;
-			for (i = 0; i < labels.length; i++) {
-				if (window[labels[i]].checked) { showRefl = true; break; }
+			var len = labels.length;
+			var show = false;
+			var checked = [];
+			var list;
+			for (i = 0; i < len; i++) {
+				checked.push(window[labels[i]].checked);
+				if (checked[i]) { show = true; }
 			}
-			var list = document.querySelectorAll("[class='reflectionRow']");
-			for (j = 0; j < list.length; j++) { list[j].style.display = showRefl ? '' : 'none'; }
+			list = document.querySelectorAll("[class='reflectionRow']");
+			i = 0;
+			len = labels.length / 2; // Std and Root
+			for (j = 0; j < list.length; j++) {
+				list[j].style.display = show ? '' : 'none';
+				if (i < len) { list[j].disabled = !(checked[i] || checked[i + len]); i++; }
+				else { i = 0; }
+			}
 			// Regorxxx ->
 			// Regorxxx <- Mouse actions on playlist sources | Top tracks
 			if (ppt['actionMode_internal'].value || ppt['libSource_internal'].value == 0 && !ppt['plsActions_internal'].value || ppt['libSource_internal'].value == 5) {
