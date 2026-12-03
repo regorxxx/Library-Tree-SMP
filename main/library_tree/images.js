@@ -458,16 +458,18 @@ class Images {
 
 	getCacheFileExt(fileName, img) {
 		return ppt.albumArtDiskCacheAlpha
-			? this.isTransparentExt(utils.SplitFilePath(fileName)[2])
-				? '.png'
-				: img && img.HasTransparency && img.HasTransparency()
+			? img
+				? img.HasTransparency && img.HasTransparency()
+					? '.png'
+					: '.jpg'
+				: this.isTransparentExt(utils.SplitFilePath(fileName)[2])
 					? '.png'
 					: '.jpg'
 			: '.jpg';
 	}
 
 	isTransparentExt(ext) {
-		return ['.png', '.gif', '.webp'].includes(ext);
+		return ['.png', '.gif', '.webp', '.svg', 'png', 'gif', 'webp', 'svg'].includes((ext || '').toLowerCase());
 	}
 
 	async load_image_async(key, image_path, ix, rawCache, style) {
@@ -2018,8 +2020,9 @@ class Images {
 			const w = coords.w + offsetX;
 			const h = coords.h + offsetY;
 			gr.DrawImage(shadow, coords.x + offsetX, coords.y + offsetY, w, h, 0, 0, shadow.Width, shadow.Height, 0, 128);
+		}
 		// Regorxxx ->
-		} else if (this.style.dropShadow && this.shadow[style.shadow]) {
+		else if (this.style.dropShadow && this.shadow[style.shadow]) {
 			const shadow = this.shadow[style.shadow];
 			const h = shadow.Height - (this.im.w - coords.h) * 1.15;
 			const w = shadow.Width - (this.im.w - coords.w) * 1.15;
