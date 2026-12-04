@@ -1,5 +1,5 @@
 ﻿'use strict';
-//03/12/26
+//04/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, $:readable, vk:readable, sbar:readable, pop:readable, pluralize:readable, lib:readable */
 /* global folders:readable, globTags:readable, soFeat:readable */
@@ -385,7 +385,7 @@ class Images {
 				if (result.bSave) { result.bSave = !panel.isPlayingCustomTf(art.tf); }
 			}
 		} else {
-			const artProm = await utils.GetAlbumArtAsyncV2(0, handle, art.idx, false);
+			const artProm = await utils.GetAlbumArtAsyncV2(window.ID, handle, art.idx, false);
 			result.path = artProm.path;
 			result.image = artProm.image;
 			result.ext = this.getCacheFileExt(result.path, artProm.path === handle.Path ? result.image : null); // Pass embedded images
@@ -416,7 +416,7 @@ class Images {
 
 	clearArtProfiler() {
 		if (!this.artProfiler) { return; }
-		['load_image_async', 'getFiles', 'get_album_art_async'].forEach((n) => {
+		['load_image_async', 'get_album_art_async', 'getFiles', 'drawArt'].forEach((n) => {
 			if (this.artProfiler.HasCheckPointPrintInterval(n)) { this.artProfiler.CheckPointPrintInterval(0, n); }
 		});
 		this.artProfiler = null;
@@ -424,38 +424,16 @@ class Images {
 
 	printArtProfiler() {
 		if (!this.artProfiler) { return; }
-		if (this.artProfiler.HasCheckPoint('load_image_async') && !this.artProfiler.HasCheckPointPrintInterval('load_image_async')) {
-			this.artProfiler.CheckPointPrintInterval(
-				10000, 'load_image_async',
-				' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
-				{ bAverage: true, bPerInterval: true, bOnVisible: true },
-				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
-			);
-		}
-		if (this.artProfiler.HasCheckPoint('get_album_art_async') && !this.artProfiler.HasCheckPointPrintInterval('get_album_art_async')) {
-			this.artProfiler.CheckPointPrintInterval(
-				10000, 'get_album_art_async',
-				' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
-				{ bAverage: true, bPerInterval: true, bOnVisible: true },
-				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
-			);
-		}
-		if (this.artProfiler.HasCheckPoint('getFiles') && !this.artProfiler.HasCheckPointPrintInterval('getFiles')) {
-			this.artProfiler.CheckPointPrintInterval(
-				10000, 'getFiles',
-				' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
-				{ bAverage: true, bPerInterval: true, bOnVisible: true },
-				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
-			);
-		}
-		if (this.artProfiler.HasCheckPoint('drawArt') && !this.artProfiler.HasCheckPointPrintInterval('drawArt')) {
-			this.artProfiler.CheckPointPrintInterval(
-				10000, 'drawArt',
-				' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
-				{ bAverage: true, bPerInterval: true, bOnVisible: true },
-				(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
-			);
-		}
+		['load_image_async', 'get_album_art_async', 'getFiles', 'drawArt'].forEach((n) => {
+			if (this.artProfiler.HasCheckPoint(n) && !this.artProfiler.HasCheckPointPrintInterval(n)) {
+				this.artProfiler.CheckPointPrintInterval(
+					10000, n,
+					' - ' + (window.DrawMode === 1 ? 'D2D' : 'GDI+'),
+					{ bAverage: true, bPerInterval: true, bOnVisible: true },
+					(point) => point.time === 0 && this.artProfiler ? !this.artProfiler.CheckPointPrintInterval(0, point.name) : false
+				);
+			}
+		});
 	}
 	// Regorxxx ->
 
@@ -1194,7 +1172,7 @@ class Images {
 					if (pop.highlight.row == 3 || pop.highlight.row == 2 && (((this.labels.overlay || this.labels.hide) && !style.fillBg))) {
 						if (ppt.frameImage) { this.drawImageFrame(gr, art, style, item, coords, ui.col.frameImg, cell); } // Regorxxx <- Zoom hover effect ->
 						else { this.drawFrame(gr, art, box_x, box_y, ui.col.frameImg, !this.labels.overlay && !this.labels.hide ? 'stnd' : 'thick', cell); } // Regorxxx <- Zoom hover effect ->
-					} else if (pop.highlight.row == 1 && !sbar.draw_timer) gr.FillSolidRect(ui.l.w, coords.y, ui.sz.sideMarker, this.im.w, ui.col.sideMarker);
+					} else if (pop.highlight.row == 1 && !sbar.draw_timer) { gr.FillSolidRect(ui.l.w, coords.y, ui.sz.sideMarker, this.im.w, ui.col.sideMarker); }
 					if (ppt.flareImage) { this.drawImageEffect(gr, style, 'flare', coords); } // Regorxxx <- Flare hover effect ->
 				}
 				if (cell.bSel) {
@@ -1619,7 +1597,7 @@ class Images {
 	}
 
 	drawSelBg(gr, art, style, cur_img, box_x, box_y, cell) {
-		if (this.labels.hide && (!style.fillBg || pop.highlight.row == 3 && ppt.frameImage)) return;
+		if (this.labels.hide && (!style.fillBg || pop.highlight.row == 3 && ppt.frameImage)) { return; }
 		let col, x, y, w, h;
 		switch (true) {
 			case (cell.bNowPlaying || cell.bActivePls || cell.bSel || (cell.bBooklet && pop.highlight.booklet)) && !(pop.selRect.down && pop.selRect.over.has(cell.i)): // Regorxxx <- Rectangle selection on art view ->
