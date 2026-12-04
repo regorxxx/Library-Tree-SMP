@@ -1361,16 +1361,7 @@ class Images {
 		}
 		// Regorxxx ->
 		// Regorxxx <- Clamp thumbnail padding to not overlay other elements
-		if (this.style.vertical) {
-			const offset = Math.max(panel.search.h + l_w / 2, coords.y) - coords.y;
-			if (offset) {
-				coords = {
-					...coords,
-					y: coords.y + offset,
-					h: coords.h - offset
-				};
-			}
-		} else {
+		if (!this.style.vertical) {
 			coords = {
 				...coords,
 				y: Math.max(panel.search.h + (ui.style.topBarShow ? ppt.marginTopBottom : 0) + l_w / 2, coords.y),

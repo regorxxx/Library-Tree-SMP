@@ -87,6 +87,7 @@
 - External integration: Changed callbacks.
 	* 'Library-Tree-SMP: search' -> { window: string[], search: string, clear: boolean, enter: boolean }
 ### Removed
+- Album Art: removed non needed workaround for on hover effect.
 ### Fixed
 - Album art: changed interpolation mode when using Zoom on hover effect to minimize resizing artifacts on shapes with curves. See [here](https://hydrogenaudio.org/index.php/topic,129076.msg1091706.html#msg1091706).
 - Album Art: workaround for embedded art not preserving transparencies. It only works on JSplitter v3.9.13+ or JSplitter v4.4.5 and may have a minimum small performance impact on first caching. See [here](https://hydrogenaudio.org/index.php/topic,129076.msg1091948.html#msg1091948).
