@@ -1,5 +1,5 @@
 ﻿'use strict';
-//13/11/26
+//14/11/26
 
 /* global ui:readable, panel:readable, ppt:readable, pop:readable, but:readable, $:readable, tooltip:readable, sbar:readable, img:readable, search:readable, sMenu:readable, men:readable */
 /* global VK_SHIFT:readable, VK_CONTROL:readable, InterpolationMode:readable, SmoothingMode:readable, DT_WORD_ELLIPSIS:readable */
@@ -195,15 +195,23 @@ class Buttons {
 		return true;
 	}
 
-	// Regorxxx <- Double click scrollbar
+	// Regorxxx <- Double click scrollbar | R. Click Search button
 	lbtn_dblclk(x, y) {
 		this.move(x, y);
 		if (!this.cur || this.cur.hide) {
 			this.Dn = false;
 			return false;
-		} else this.Dn = this.cur.name;
-		this.cur.lbtn_dblclk(x, y);
-		return true;
+		} else { this.Dn = this.cur.name; }
+		return this.cur.lbtn_dblclk(x, y);;
+	}
+
+	rbtn_up(x, y) {
+		this.move(x, y);
+		if (!this.cur || this.cur.hide) {
+			this.Dn = false;
+			return false;
+		} else { this.Dn = this.cur.name; }
+		return this.cur.rbtn_up(x, y);;
 	}
 	// Regorxxx ->
 
@@ -413,28 +421,76 @@ class Buttons {
 			}
 		}
 		this.transition = new Transition(this.btns, v => v.state !== 'normal');
-		this.btns.s_img = new Btn(this.q.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 4, this.q.x, this.q.y, this.q.h, {
-			normal: this.q.s_img
-		}, panel.search.hide, '', () => sMenu.load(this.q.x - this.margin / 2, panel.search.h), () => 'History and query syntax help. Ctrl+E focuses search', true, 's_img'); // Regorxxx <- Limit button size ->
 
-		this.btns.cross2 = new Btn(this.q.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.q.x, this.b.y, this.b.h, {
-			normal: this.cross.normal,
-			hover: this.cross.hover
-		}, true, '', () => search.clear(), () => panel.search.txt ? 'Clear search text (escape). Double click to show history' : 'No search text to clear', true, 'cross2');
-		this.btns.filter = new Btn(ppt.searchShow ? panel.filter.x + this.margin / 2 : panel.filter.x - this.margin / 2, 0, ppt.searchShow ? panel.filter.w - this.margin : panel.filter.w + this.margin, panel.search.sp, 6, panel.filter.x, ppt.searchShow ? panel.cc : panel.lc, panel.filter.w, {
-			normal: ui.col.txt_box,
-			hover: ui.img.blurDark ? ui.col.text : ui.col.txt_box_h // Regorxxx <- Code cleanup. Remove ui.id.local references
-		}, !ppt.filterShow || panel.filter.hide, '', () => men.multiBtnMenu().load(panel.filter.x, panel.search.h), () => this.multiBtn.tooltip, true, 'filter'); // Regorxxx <- Filter / View / Source button | Limit button size
+		this.btns.s_img = new Btn(
+			this.q.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 4, this.q.x, this.q.y, this.q.h,  // Regorxxx <- Limit button size ->
+			{
+				normal: this.q.s_img
+			},
+			panel.search.hide,
+			void (0),
+			() => sMenu.load(this.q.x - this.margin / 2, panel.search.h),
+			() => 'History and query syntax help. Ctrl+E focuses search',
+			true,
+			's_img'
+		);
 
-		this.btns.settings = new Btn(this.s.x, panel.settings.offset, this.s.w1, panel.search.sp, 7, this.s.w2, panel.search.sp, panel.settings.y, {
-			normal: ui.col.txt_box,
-			hover: ui.img.blurDark ? ui.col.text : ui.col.txt_box_h // Regorxxx <- Code cleanup. Remove ui.id.local references
-		}, !ppt.settingsShow, '', () => men.rbtn_up(this.s.x, panel.search.h, true), () => 'Settings', true, 'settings');
+		this.btns.cross2 = new Btn(
+			this.q.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.q.x, this.b.y, this.b.h,
+			{
+				normal: this.cross.normal,
+				hover: this.cross.hover
+			},
+			true,
+			void (0),
+			() => search.clear(),
+			() => panel.search.txt ? 'Clear search text (escape)\nR. click to show history' : 'No search text to clear',
+			true,
+			'cross2',
+			void (0),
+			() => sMenu.load(this.q.x - this.margin / 2, panel.search.h) // Regorxxx <- R. Click Search button ->
+		);
 
-		this.btns.cross1 = new Btn(this.b.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.b.x, this.b.y, this.b.h, {
-			normal: this.cross.normal,
-			hover: this.cross.hover
-		}, !ppt.searchShow || ppt.filterShow || ppt.settingsShow, '', () => search.clear(), () => panel.search.txt ? 'Clear search text (escape)' : 'No search text to clear', true, 'cross1');
+		this.btns.filter = new Btn(
+			ppt.searchShow ? panel.filter.x + this.margin / 2 : panel.filter.x - this.margin / 2, 0, ppt.searchShow ? panel.filter.w - this.margin : panel.filter.w + this.margin, panel.search.sp, 6, panel.filter.x, ppt.searchShow ? panel.cc : panel.lc, panel.filter.w, // Regorxxx <- Filter / View / Source button | Limit button size ->
+			{
+				normal: ui.col.txt_box,
+				hover: ui.img.blurDark ? ui.col.text : ui.col.txt_box_h // Regorxxx <- Code cleanup. Remove ui.id.local references
+			},
+			!ppt.filterShow || panel.filter.hide,
+			void (0),
+			() => men.multiBtnMenu().load(panel.filter.x, panel.search.h),
+			() => this.multiBtn.tooltip, // Regorxxx <- Filter / View / Source button | Limit button size ->
+			true,
+			'filter'
+		);
+
+		this.btns.settings = new Btn(
+			this.s.x, panel.settings.offset, this.s.w1, panel.search.sp, 7, this.s.w2, panel.search.sp, panel.settings.y,
+			{
+				normal: ui.col.txt_box,
+				hover: ui.img.blurDark ? ui.col.text : ui.col.txt_box_h // Regorxxx <- Code cleanup. Remove ui.id.local references
+			},
+			!ppt.settingsShow,
+			void (0),
+			() => men.rbtn_up(this.s.x, panel.search.h, true),
+			() => 'Settings',
+			true,
+			'settings'
+		);
+
+		this.btns.cross1 = new Btn(
+			this.b.x - this.margin / 2, this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.b.x, this.b.y, this.b.h,
+			{
+				normal: this.cross.normal,
+				hover: this.cross.hover
+			},
+			!ppt.searchShow || ppt.filterShow || ppt.settingsShow,
+			void (0),
+			() => search.clear(), () => panel.search.txt ? 'Clear search text (escape)' : 'No search text to clear',
+			true,
+			'cross1'
+		);
 		this.setSearchBtnsHide();
 	}
 
@@ -509,7 +565,7 @@ class Buttons {
 }
 
 class Btn {
-	constructor(x, y, w, h, type, p1, p2, p3, item, hide, l_dn, l_up, tiptext, hand, name, l_dbclk) { // Regorxxx <- Double click scrollbar
+	constructor(x, y, w, h, type, p1, p2, p3, item, hide, l_dn, l_up, tiptext, hand, name, l_dbclk, r_up) { // Regorxxx <- Double click scrollbar | R. Click Search button ->
 		this.x = x;
 		this.y = y;
 		this.w = w;
@@ -522,7 +578,8 @@ class Btn {
 		this.hide = hide;
 		this.l_dn = l_dn;
 		this.l_up = l_up;
-		this.l_dbclk = l_dbclk; // Regorxxx <- Double click scrollbar
+		this.l_dbclk = l_dbclk; // Regorxxx <- Double click scrollbar ->
+		this.r_up = r_up; // Regorxxx <- R. Click Search button ->
 		this.tt = new Tooltip;
 		this.tiptext = tiptext;
 		this.hand = hand;
@@ -661,17 +718,23 @@ class Btn {
 	}
 
 	lbtn_dn(x, y) {
-		if (!but.Dn) return;
-		this.l_dn && this.l_dn(x, y);
+		if (!but.Dn) { return; }
+		if (this.l_dn) { this.l_dn(x, y); }
 	}
 
 	lbtn_up() {
-		if (this.l_up) this.l_up();
+		if (this.l_up) { this.l_up(); }
 	}
 
-	// Regorxxx <- Double click scrollbar
+	// Regorxxx <- Double click scrollbar | R. Click Search button
 	lbtn_dblclk(x, y) {
-		if (this.l_dbclk) this.l_dbclk(x, y);
+		if (this.l_dbclk) { this.l_dbclk(x, y); return true; }
+		return false;
+	}
+
+	rbtn_up(x, y) {
+		if (this.r_up) { this.r_up(x, y); return true; }
+		return false;
 	}
 	// Regorxxx ->
 

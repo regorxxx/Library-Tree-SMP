@@ -1,5 +1,5 @@
 ﻿'use strict';
-//12/11/26
+//14/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, lib:readable, pop:readable, but:readable, img:readable, search:readable, $:readable, men:readable, vk:readable, folders:readable, sync:readable, tooltip:readable, sbar:readable, explorer:readable */
 /* global isArrayEqual:readable */
@@ -222,7 +222,9 @@ addEventListener('on_mouse_rbtn_up', (x, y) => {
 	if (panel.isFileExplorerSource()) { return true; } // Regorxxx <- File explorer mode ->
 	if (y < panel.search.h && x > panel.search.x && x < panel.search.x + panel.search.w) {
 		if (ppt.searchShow) { search.rbtn_up(x, y); }
-	} else { men.rbtn_up(x, y); }
+	} else {
+		but.rbtn_up(x, y) || men.rbtn_up(x, y);
+	}
 	return true;
 });
 

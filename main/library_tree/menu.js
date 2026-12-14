@@ -1,5 +1,5 @@
 ﻿'use strict';
-//17/11/26
+//14/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, search:readable, men:readable, vk:readable, lib:readable, popUpBox:readable, explorer:readable */
 /* global globSettings:readable, folders:readable */
@@ -1531,7 +1531,38 @@ class MenuItems {
 			}
 			sMenu.newItem({ separator: true });
 		}
+		sMenu.newItem({
+			str: 'Save search as filter...',
+			func: () => {
+				const input = Input.string('string', 'Search', 'Set filter name:', 'Filter name', 'Search', void (0), void (0), 'Search') || (Input.isLastEqual ? Input.lastInput : null);
+				if (input === null) { return; }
+				ppt.set('Filter ' + $.padNumber(panel.filter.menu.length + 2, 2) + ': Name // Query', input + ' // ' + panel.search.txt);
+				panel.getFilters();
+				panel.getFields(ppt.viewBy, ppt.filterBy, true);
+				panel.getFields(ppt.viewBy, ppt.filterBy);
+			},
+			flags: panel.search.txt && lib.validFilter ? MF_STRING : MF_GRAYED
+		});
+		sMenu.newItem({ separator: true });
 		sMenu.newMenu({ menuName: 'Help' });
+		sMenu.newItem({
+			menuName: 'Help',
+			str: 'Quick help',
+			func: () => {
+				const file = folders.xxx + 'helpers\\readme\\library_tree_quick_help.txt';
+				if (_isFile(file)) { fb.ShowPopupMessage(utils.ReadTextFile(file, utf8)); }
+			}
+		});
+		sMenu.newItem({ menuName: 'Help', separator: true });
+		sMenu.newItem({
+			menuName: 'Help',
+			str: 'FAQ and Tips',
+			func: () => {
+				const file = folders.xxx + 'helpers\\readme\\library_tree_tips.txt';
+				if (_isFile(file)) { fb.ShowPopupMessage(utils.ReadTextFile(file, utf8)); }
+			}
+		});
+		sMenu.newItem({ menuName: 'Help', separator: true });
 		sMenu.newItem({
 			menuName: 'Help',
 			str: 'foobar2000 Query syntax',
