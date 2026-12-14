@@ -1,5 +1,5 @@
 ﻿'use strict';
-//30/11/26
+//14/12/26
 
 /* global ui:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, lib:readable, popUpBox:readable, pluralize:readable, sync:readable, search:readable, timer:readable */
 /* global dropMask:readable, DT_RIGHT:readable, DT_CENTER:readable, DT_VCENTER:readable, DT_SINGLELINE:readable, DT_NOPREFIX:readable, DT_END_ELLIPSIS:readable, DT_CALCRECT:readable, DT_NOCLIP:readable, MK_CONTROL:readable */
@@ -250,7 +250,9 @@ class Panel {
 			}
 		}
 		if (type == 'filters' || type == 'both') {
-			for (let i = 0; i < 100; i++) ppt.set(`Filter ${$.padNumber(i, 2)}: Name // Query`, null);
+			for (let i = 0; i < 100; i++) {
+				ppt.set(`Filter ${$.padNumber(i, 2)}: Name // Query`, null);
+			}
 		}
 	}
 
@@ -758,7 +760,7 @@ class Panel {
 
 	getFilters() {
 		// Regorxxx <- Default TF for compatibility with all stats components and improved filters | Code cleanup
-		let pt = [
+		const pt = [
 			['Filter 01: Name // Query', 'Filter // Button Name'],
 			['Filter XX: Name // Query', 'Lossless // "$info(ENCODING)" IS lossless'],
 			['Filter XX: Name // Query', 'Lossy // "$info(ENCODING)" IS lossy'],
@@ -844,7 +846,7 @@ class Panel {
 		const dialogFilters = [];
 		this.filter_ppt = [];
 		let pptNo = 0;
-		for (let i = 0; i < pt.length; i++) {
+		for (let i = 0; i < pt.length - 1; i++) {
 			const v = pt[i];
 			const prop = ppt.initialLoadFilters ? ppt.get(v[0], v[1]) : ppt.get(v[0]);
 			if (i) {
@@ -862,14 +864,14 @@ class Panel {
 			}
 		}
 
-		pt = null;
+		pt.length = 0;
 		let nm = '';
 		for (let i = pptNo + 1; i < 100; i++) {
 			nm = ppt.get(`Filter ${$.padNumber(i, 2)}: Name // Query`);
 			if (nm) {
-				if (nm.includes('//') || nm.includes('/hide/')) dialogFilters.push(nm);
-				if (nm.includes('//')) this.filter_ppt.push(nm);
-			}
+				if (nm.includes('//') || nm.includes('/hide/')) { dialogFilters.push(nm); }
+				if (nm.includes('//')) { this.filter_ppt.push(nm); }
+			} else { break; }
 		}
 
 		this.dialogFiltGrps = dialogFilters.map((v) => processFilter(v)); // Regorxxx <- Code cleanup | Support hidden default filters ->
@@ -887,7 +889,7 @@ class Panel {
 
 	getViews() {
 		// Regorxxx <- Improve view patterns. Fixed multiple bugs on automatic group handling for default view patterns and cases where a default group was not found. | Flag for %COMMENT% usage on default views
-		let pt = [
+		const pt = [
 			// Some names are also used at Quick-Setup
 			['View 01: Name // Pattern', 'View by Folder Structure // Pattern Not Configurable', void (0), void (0), 1],
 			['View XX: Name // Pattern', 'View by Artist | Album /hide/ $swapbranchprefix{%<ARTIST>%}|%ALBUM%$nodisplay{' + (ppt.viewByComment ? '%COMMENT%-' : '') + '%MUSICBRAINZ_ALBUMID%}|[[%DISCNUMBER%.]%TRACKNUMBER%. ][%TRACK ARTIST% • ]%TITLE%', 'Artist', 'Album', [2, 2, 2, 1, 1]],
@@ -968,8 +970,7 @@ class Panel {
 			}
 		}
 
-		pt = null;
-
+		pt.length = 0;
 		let nm = '';
 		for (let i = pptNo + 1; i < 100; i++) {
 			nm = ppt.get(`View ${$.padNumber(i, 2)}: Name // Pattern`);
@@ -1101,14 +1102,14 @@ class Panel {
 				this.clear('both');
 				let i = cfg[0].length;
 				while (i--)
-					if (!cfg[0][i].type) cfg[0].splice(i, 1);
+					if (!cfg[0][i].type) { cfg[0].splice(i, 1); }
 				cfg[0].forEach((v, i) => {
 					const nm = v.type ? v.name + (v.menu ? ' // ' : ' /hide/ ') + v.type : null;
 					ppt.set(v.type == 'Pattern Not Configurable' ? 'View 01: Name // Pattern' : `View ${$.padNumber(i + 2, 2)}: Name // Pattern`, nm);
 				});
 				i = cfg[1].length;
 				while (i--)
-					if (!cfg[1][i].type) cfg[1].splice(i, 1);
+					if (!cfg[1][i].type) {cfg[1].splice(i, 1);}
 				cfg[1].forEach((v, i) => {
 					const nm = v.type ? v.name + (v.menu ? ' // ' : ' /hide/ ') + v.type : null;
 					ppt.set(v.type == 'Button Name' ? 'Filter 01: Name // Query' : `Filter ${$.padNumber(i + 2, 2)}: Name // Query`, nm);
@@ -1131,7 +1132,7 @@ class Panel {
 			const filterDuplBy = ppt.filterDuplBy; // Regorxxx <- Global duplicates filter ->
 			const queuePastPlayed = ppt.queuePastPlayed; // Regorxxx <- Global duplicates filter ->
 			// const refl = ppt.filterDuplBy; // Regorxxx <- Global duplicates filter ->
-			if (new_ppt) this.updateProp($.jsonParse(new_ppt, {}), 'value');
+			if (new_ppt) { this.updateProp($.jsonParse(new_ppt, {}), 'value'); }
 			if (new_cfgWindow) { ppt.set('Library Tree Dialog Box', new_cfgWindow); }
 			ppt.set('Library Tree Dialog Box Reopen', false); // Regorxxx <- Fix HTML options panel error on panel reload when changing current library view or filter ->
 			if (type == 'reset') { this.updateProp(ppt, 'default_value'); }
@@ -2139,8 +2140,6 @@ class Panel {
 			this.setTopBar();
 			this.getViews();
 			this.getFilters();
-			ppt.initialLoadFilters = false;
-			ppt.initialLoadViews = false;
 			ppt.initialLoadFilters = false;
 			ppt.initialLoadViews = false;
 			this.getFields(ppt.viewBy, ppt.filterBy);
