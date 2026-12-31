@@ -24,6 +24,9 @@
 		var styleColors = {
 			row: '#f2f2f2',
 			altRow: '#E8E8E8',
+			disabled: 'rgb(244, 67, 54)',
+			dropBtn: '#8994bc',
+			dropContent: '#f9f9f9',
 		}
 		// Regorxxx ->
 		try { parsed_args = window.external.dialogArguments.toArray(); } catch (e) { }
@@ -64,6 +67,8 @@
 				case 'dark': {
 					styleColors.row = '#737373';
 					styleColors.altRow = '#6a6a6a';
+					styleColors.dropBtn = '#5a7eff';
+					styleColors.dropContent = '#6a6a6a';
 				}
 			}
 		}
@@ -2376,7 +2381,7 @@
 					} else {
 						window.click.insertAdjacentHTML('beforeend', '<a>' + clickLabels[0] + ' (Forced by mode)</a>');
 					}
-					window.click_dropdown.style.background = window.click.style.background = 'rgb(244, 67, 54)';
+					window.click_dropdown.style.background = window.click.style.background = styleColors.disabled;
 				} else {
 					window.click_dropdown.innerHTML = clickLabels[ppt['clickAction_internal'].value];
 					for (i = 0; i < 4; i++) { window.click.insertAdjacentHTML('beforeend', '<a onclick="setClickAction(' + i + ');">' + clickLabels[i] + '</a>'); }
@@ -2388,7 +2393,7 @@
 					} else {
 						window.dblClick.insertAdjacentHTML('beforeend', '<a>' + dblClickLabels[0] + ' (Forced by mode)</a>');
 					}
-					window.dblClick_dropdown.style.background = window.dblClick.style.background = 'rgb(244, 67, 54)';
+					window.dblClick_dropdown.style.background = window.dblClick.style.background = styleColors.disabled;
 				} else {
 					window.dblClick_dropdown.innerHTML = dblClickLabels[ppt['dblClickAction_internal'].value];
 					for (i = 0; i < 4; i++) { window.dblClick.insertAdjacentHTML('beforeend', '<a onclick="setDblClickAction(' + i + ');">' + dblClickLabels[i] + '</a>'); }
@@ -2400,7 +2405,7 @@
 					} else {
 						window.mbtnClick.insertAdjacentHTML('beforeend', '<a>' + mbtnClickLabels[0] + ' (Forced by mode)</a>');
 					}
-					window.mbtnClick_dropdown.style.background = window.mbtnClick.style.background = 'rgb(244, 67, 54)';
+					window.mbtnClick_dropdown.style.background = window.mbtnClick.style.background = styleColors.disabled;
 				} else {
 					window.mbtnClick_dropdown.innerHTML = mbtnClickLabels[ppt['mbtnClickAction_internal'].value];
 					for (i = 0; i < 7; i++) { window.mbtnClick.insertAdjacentHTML('beforeend', '<a onclick="setMbtnClickAction(' + i + ');">' + mbtnClickLabels[i] + '</a>'); }
@@ -2412,7 +2417,7 @@
 					} else {
 						window.altClick.insertAdjacentHTML('beforeend', '<a>' + altClickLabels[0] + ' (Forced by mode)</a>');
 					}
-					window.altClick_dropdown.style.background = window.altClick.style.background = 'rgb(244, 67, 54)';
+					window.altClick_dropdown.style.background = window.altClick.style.background = styleColors.disabled;
 				} else {
 					window.altClick_dropdown.innerHTML = ppt['libSource_internal'].value == 5 && ppt['altClickAction_internal'].value > 2
 						? altClickLabels[0]
@@ -2426,7 +2431,7 @@
 				if (ppt['libSource_internal'].value == 5) {
 					window.keystroke_dropdown.innerHTML = keystrokeLabels[0];
 					window.keystroke.insertAdjacentHTML('beforeend', '<a>' + keystrokeLabels[0] + ' (Forced by source)</a>');
-					window.keystroke_dropdown.style.background = window.keystroke.style.background = 'rgb(244, 67, 54)';
+					window.keystroke_dropdown.style.background = window.keystroke.style.background = styleColors.disabled;
 				} else {
 					window.keystroke_dropdown.innerHTML = keystrokeLabels[ppt['keyAction_internal'].value];
 					for (i = 0; i < 2; i++) { window.keystroke.insertAdjacentHTML('beforeend', '<a onclick="setKeyAction(' + i + ');">' + keystrokeLabels[i] + '</a>'); }
@@ -3064,12 +3069,13 @@
 				} else {
 					window.click.insertAdjacentHTML('beforeend', '<a>' + clickLabels[0] + ' (Forced by mode)</a>');
 				}
-				window.click_dropdown.style.background = window.click.style.background = 'rgb(244, 67, 54)';
+				window.click_dropdown.style.background = window.click.style.background = styleColors.disabled;
 			} else {
 				window.click_dropdown.innerHTML = clickLabels[ppt['clickAction_internal'].value];
 				window.click.innerHTML = '';
 				for (i = 0; i < 4; i++) { window.click.insertAdjacentHTML('beforeend', '<a onclick="setClickAction(' + i + ');">' + clickLabels[i] + '</a>'); }
-				window.click_dropdown.style.background = '#8994bc';
+				window.click_dropdown.style.background = styleColors.dropBtn;
+				window.click.style.background = styleColors.dropContent;
 			}
 			if (ppt['actionMode_internal'].value || ppt['libSource_internal'].value == 0 && !ppt['plsActions_internal'].value) {
 				window.dblClick_dropdown.innerHTML = dblClickLabels[0];
@@ -3079,12 +3085,13 @@
 				} else {
 					window.dblClick.insertAdjacentHTML('beforeend', '<a>' + dblClickLabels[0] + ' (Forced by mode)</a>');
 				}
-				window.dblClick_dropdown.style.background = window.dblClick.style.background = 'rgb(244, 67, 54)';
+				window.dblClick_dropdown.style.background = window.dblClick.style.background = styleColors.disabled;
 			} else {
 				window.dblClick_dropdown.innerHTML = dblClickLabels[ppt['dblClickAction_internal'].value];
 				window.dblClick.innerHTML = '';
 				for (i = 0; i < 4; i++) { window.dblClick.insertAdjacentHTML('beforeend', '<a onclick="setDblClickAction(' + i + ');">' + dblClickLabels[i] + '</a>'); }
-				window.dblClick_dropdown.style.background = '#8994bc';
+				window.dblClick_dropdown.style.background = styleColors.dropBtn;
+				window.dblClick.style.background = styleColors.dropContent;
 			}
 			if (ppt['actionMode_internal'].value == 2 || ppt['libSource_internal'].value == 0 && !ppt['plsActions_internal'].value || ppt['libSource_internal'].value == 5) {
 				window.mbtnClick_dropdown.innerHTML = mbtnClickLabels[0];
@@ -3094,12 +3101,13 @@
 				} else {
 					window.mbtnClick.insertAdjacentHTML('beforeend', '<a>' + mbtnClickLabels[0] + ' (Forced by mode)</a>');
 				}
-				window.mbtnClick_dropdown.style.background = window.mbtnClick.style.background = 'rgb(244, 67, 54)';
+				window.mbtnClick_dropdown.style.background = window.mbtnClick.style.background = styleColors.disabled;
 			} else {
 				window.mbtnClick_dropdown.innerHTML = mbtnClickLabels[ppt['mbtnClickAction_internal'].value];
 				window.mbtnClick.innerHTML = '';
 				for (i = 0; i < 7; i++) { window.mbtnClick.insertAdjacentHTML('beforeend', '<a onclick="setMbtnClickAction(' + i + ');">' + mbtnClickLabels[i] + '</a>'); }
-				window.mbtnClick_dropdown.style.background = '#8994bc';
+				window.mbtnClick_dropdown.style.background = styleColors.dropBtn;
+				window.mbtnClick.style.background = styleColors.dropContent;
 			}
 			if (ppt['actionMode_internal'].value == 2 || ppt['libSource_internal'].value == 0 && !ppt['plsActions_internal'].value) {
 				window.altClick_dropdown.innerHTML = altClickLabels[0];
@@ -3109,7 +3117,7 @@
 				} else {
 					window.altClick.insertAdjacentHTML('beforeend', '<a>' + altClickLabels[0] + ' (Forced by mode)</a>');
 				}
-				window.altClick_dropdown.style.background = window.altClick.style.background = 'rgb(244, 67, 54)';
+				window.altClick_dropdown.style.background = window.altClick.style.background = styleColors.disabled;
 			} else {
 				window.altClick_dropdown.innerHTML = ppt['libSource_internal'].value == 5 && ppt['altClickAction_internal'].value > 2
 					? altClickLabels[0]
@@ -3119,7 +3127,8 @@
 					if (ppt['libSource_internal'].value == 5 && i > 2) { break; }
 					window.altClick.insertAdjacentHTML('beforeend', '<a onclick="setAltClickAction(' + i + ');">' + altClickLabels[i] + '</a>');
 				}
-				window.altClick_dropdown.style.background = '#8994bc';
+				window.altClick_dropdown.style.background = styleColors.dropBtn;
+				window.altClick.style.background = styleColors.dropContent;
 			}
 			// Regorxxx ->
 			window.itemOverlayCountForce.style.display = ppt['itemOverlayType_internal'].value >= 1 && ppt['itemOverlayType_internal'].value <= 4 ? 'block' : 'none'; // Regorxxx <- Don't bind track count to other stats ->
