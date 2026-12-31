@@ -1,5 +1,5 @@
 ﻿'use strict';
-//07/12/26
+//15/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, lib:readable, but:readable, img:readable, search:readable, timer:readable, $:readable, men:readable, vk:readable, tooltip:readable, globFonts:readable, sbar:readable */
 
@@ -1456,9 +1456,9 @@ class Populate {
 				if (this.countsRight || this.statisticsShow) {
 					// Regorxxx <- Improve statistics labels
 					if (statsEmoji) {
-						gr.GdiDrawText(this.statisticsShow ? item.statistics + (!item.root ? statsExtraStr : '') : item.count, item.root ? ui.font.label : ui.font.emojiTree, txt_co, item_x, item_y, panel.tree.w - item_x, ui.row.h, panel.rc);
+						gr.GdiDrawText(this.statisticsShow ? item.statistics + (item.root ? '' : statsExtraStr) : item.count, item.root ? ui.font.label : ui.font.emojiTree, txt_co, item_x, item_y, panel.tree.w - item_x, ui.row.h, panel.rc);
 					} else {
-						gr.GdiDrawText(this.statisticsShow ? item.statistics + (!item.root ? statsExtraStr : '') : item.count, item.root ? ui.font.label : ui.font.small, txt_co, item_x, item_y, panel.tree.w - item_x, ui.row.h, panel.rc);
+						gr.GdiDrawText(this.statisticsShow ? item.statistics + (item.root ? '' : statsExtraStr) : item.count, item.root ? ui.font.label : ui.font.small, txt_co, item_x, item_y, panel.tree.w - item_x, ui.row.h, panel.rc);
 					}
 					// Regorxxx ->
 				}
@@ -3652,7 +3652,7 @@ class Populate {
 					if (ln) {
 						value = Math.abs(values.map(v => Number.parseFloat(v)).reduce((a, b) => a + b, 0));
 						valueFormat = rawValue = value;
-						if (handleList.Count === 1) { value = this.tfIcon.heart; }
+						value = this.tfIcon.heart;
 						if (panel.imgView && this.label) { value = 'Loved ' + value; }
 
 					}

@@ -8,7 +8,7 @@
 /* global escapeRegExpV2:readable */
 /* global removeEventListeners:readable */
 /* global _qCond:readable, isArrayEqual:readable, isFbMetadbHandle:readable */
-/* global queryJoin:readable, getHandleTags:readable, getHandleListTags:readable, queryCombinationsExpand:readable, logicDic:readable, sanitizeTagTfo:readable, queryReplaceWithStatic:readable, toFbDateString:readable, getSortObj:readable */
+/* global queryJoin:readable, getHandleTags:readable, getHandleListTags:readable, queryCombinationsExpand:readable, logicDic:readable, sanitizeTagTfo:readable, queryReplaceWithStatic:readable, toFbDateString:readable, getSortObj:readable, splitQuerySort:readable */
 /* global _resolvePath:readable, _isFile:readable */
 
 /* exported Panel */
@@ -1109,7 +1109,7 @@ class Panel {
 				});
 				i = cfg[1].length;
 				while (i--)
-					if (!cfg[1][i].type) {cfg[1].splice(i, 1);}
+					if (!cfg[1][i].type) { cfg[1].splice(i, 1); }
 				cfg[1].forEach((v, i) => {
 					const nm = v.type ? v.name + (v.menu ? ' // ' : ' /hide/ ') + v.type : null;
 					ppt.set(v.type == 'Button Name' ? 'Filter 01: Name // Query' : `Filter ${$.padNumber(i + 2, 2)}: Name // Query`, nm);
@@ -3108,9 +3108,10 @@ class Panel {
 		try {
 			const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
 			const item = pop.tree[ix];
-			const handle = pop.getHandleList(void (0), [pop.last_sel])[0];
+			const handle = pop.getHandleList(void (0), pop.addItems([], item))[0];
 			return this.eval(this.processCustomTf(s, item), handle);
 		} catch (e) { // eslint-disable-line no-unused-vars
+			console.log(window.ScriptInfo.Name + ' - previewTf: ' + e.message);
 			return '-N/A-';
 		}
 	}
@@ -3119,7 +3120,7 @@ class Panel {
 		if (!pop.sel_items.length) { return '-N/A-'; }
 		try {
 			const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
-			const handle = pop.getHandleList(void (0), [ix])[0];
+			const handle = pop.getHandleList(void (0), pop.addItems([], pop.tree[ix]))[0];
 			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2 ** 32 - 1));
 			let tf = this.processCustomTf(s).trim();
 			const sortMatches = /~#sort\d+/g.exec(tf) || [];
@@ -3128,6 +3129,7 @@ class Panel {
 			});
 			return this.eval(tf, handle);
 		} catch (e) { // eslint-disable-line no-unused-vars
+			console.log(window.ScriptInfo.Name + ' - previewSortTf: ' + e.message);
 			return '-N/A-';
 		}
 	}
@@ -3154,20 +3156,31 @@ class Panel {
 	previewQuery(s, bSel = true) {
 		let out;
 		if (!pop.sel_items.length) { out = { handleList: null, match: '-N/A-', count: '-N/A-', query: s }; }
-		try {
-			const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
-			const item = pop.tree[ix];
-			const handles = bSel ? pop.getHandleList() : this.list;
-			s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2 ** 32 - 1));
-			let tf = this.processCustomTf(s, item).trim();
-			const sortMatches = /~#sort\d+/g.exec(tf) || [];
-			sortMatches.forEach((match) => {
-				tf += '$get(' + match + ')';
-			});
-			const found = fb.GetQueryItems(handles, tf);
-			out = { handleList: found, match: found.Count > 0, count: found.Count, query: tf };
-		} catch (e) { // eslint-disable-line no-unused-vars
+		const { query, sort } = splitQuerySort(s, { bAllowEmpty: true, bAllowSort: true });
+		if (!query && !sort) {
 			out = { handleList: null, match: '-N/A-', count: '-N/A-', query: s };
+		} else {
+			try {
+				const ix = pop.last_sel === -1 ? pop.lastSelMul.at(-1) : pop.last_sel;
+				const item = pop.tree[ix];
+				const handles = bSel ? pop.getHandleList(void (0), pop.addItems([], item)) : this.list;
+				s = s.replace('$rand()', '$not(0)' + Math.randomInt(0, 2 ** 32 - 1));
+				let tf = query
+					? this.processCustomTf(query, item).trim()
+					: 'ALL';
+				const found = fb.GetQueryItems(handles, tf);
+				if (sort) {
+					tf += (tf.length ? ' ' : '') + sort.expression;
+					const sortMatches = /~#sort\d+/g.exec(tf) || [];
+					sortMatches.forEach((match) => {
+						tf += '$get(' + match + ')';
+					});
+				}
+				out = { handleList: found, match: found.Count > 0, count: found.Count, query: tf };
+			} catch (e) { // eslint-disable-line no-unused-vars
+				console.log(window.ScriptInfo.Name + ' - previewQuery: ' + e.message);
+				out = { handleList: null, match: '-N/A-', count: '-N/A-', query: s };
+			}
 		}
 		return JSON.stringify(out);
 	}
