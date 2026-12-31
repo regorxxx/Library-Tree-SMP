@@ -1,5 +1,5 @@
 ﻿'use strict';
-//05/06/26
+//15/12/26
 
 /*
 	Playlist Revive
@@ -90,7 +90,7 @@ function playlistRevive({
 	// queryJoin(queryCombinations(tags, tagsToCheck, 'OR', 'OR'), 'OR');
 	const query = queryJoin(queryArr.filter(Boolean), 'OR');
 	if (!bSilent && bSimulate) { console.log('Filtered library by: ' + query); }
-	if (!checkQuery(query, true)) { fb.ShowPopupMessage('Query not valid. Check query:\n' + query); return; }
+	if (!checkQuery(query, { bAllowEmpty: true })) { fb.ShowPopupMessage('Query not valid. Check query:\n' + query); return; }
 	const libraryItems = fb.GetQueryItems(isFunction(source) ? source() : source, query);
 	const tagsLibrary = getHandleListTagsV2(libraryItems, tagsToCheck.slice(0, 5), { splitBy: null });  // discard path related tags
 	const libraryItemsArr = libraryItems.Convert();

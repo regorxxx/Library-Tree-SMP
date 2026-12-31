@@ -1,7 +1,7 @@
 ﻿'use strict';
-//30/09/26
+//15/12/26
 
-/* exported dynamicTags, numericTags, cyclicTags, keyTags, sanitizeTagIds, sanitizeTagValIds, queryCombinations, queryReplaceWithCurrent, checkQuery, checkDynQuery, getHandleTags, getHandleListTags ,getHandleListTagsV2, getHandleListTagsTyped, cyclicTagsDescriptor, isQuery, fallbackTagsQuery, isSubsong, isSubsongPath, fileRegex,queryCombinationsExpand, getHandleListTagsV3, createAutoPlaylistPresets, toFbDateString, getCustomPlaylistName */
+/* exported dynamicTags, numericTags, cyclicTags, keyTags, sanitizeTagIds, sanitizeTagValIds, queryCombinations, queryReplaceWithCurrent, checkQuery, checkDynQuery, getHandleTags, getHandleListTags ,getHandleListTagsV2, getHandleListTagsTyped, cyclicTagsDescriptor, isQuery, fallbackTagsQuery, isSubsong, isSubsongPath, fileRegex,queryCombinationsExpand, getHandleListTagsV3, createAutoPlaylistPresets, toFbDateString, getCustomPlaylistName,splitQuerySort */
 
 include('helpers_xxx.js');
 /* global globTags:readable, folders:readable, globQuery:readable, MF_STRING:readable, MF_GRAYED:readable */
@@ -594,19 +594,22 @@ function queryCombinationsExpand(tagsExpression, queryKey, steps, tagsArrayLogic
  * @name checkQuery
  * @kind function
  * @param {string} query
- * @param {boolean} bAllowEmpty - [=false] If false, empty queries are non-valid
- * @param {boolean} bAllowSort - [=false] If false, queries with 'SORT BY' expressions are non-valid
- * @param {boolean} bAllowPlaylist - [=false] If false, queries with '#PLAYLIST#' expressions are non-valid
+ * @param {object} options
+ * @param {boolean} options.bAllowEmpty - [=false] If false, empty strings are non-valid or passing only a 'SORT BY' expression without 'ALL'
+ * @param {boolean} options.bAllowSort? - [=false] If false, strings with 'SORT BY' expressions are non-valid
+ * @param {boolean} options.bAllowPlaylist? - [=false] If false, strings with '#PLAYLIST#' expressions are non-valid
  * @returns {boolean}
  */
-function checkQuery(query, bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false) {
+function checkQuery(query, { bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false } = {}) {
 	let bPass = true;
 	if (!bAllowEmpty && (!query || !query.length)) { return false; }
 	let queryNoSort = query;
 	if (bAllowSort) {
 		queryNoSort = stripSort(query);
-		if (!queryNoSort.length || queryNoSort !== query && !checkSort(query.replace(queryNoSort, ''))) { return false; }
+		if (!bAllowEmpty && !queryNoSort.length) { return false; }
+		if (queryNoSort !== query && !checkSort(query.replace(queryNoSort, ''))) { return false; }
 	}
+	if (!queryNoSort.length) { return true; }
 	if (queryNoSort.length > 212796) { return false; } // BUG: Foobar2000 crash due to too long queris https://hydrogenaudio.org/index.php/topic,126743.msg1082511.html#msg1082511
 	try { fb.GetQueryItems(new FbMetadbHandleList(), queryNoSort); }  // Test query against empty handle list since it's much faster!
 	catch (e) { bPass = false; } // eslint-disable-line no-unused-vars
@@ -628,13 +631,14 @@ function checkQuery(query, bAllowEmpty = false, bAllowSort = false, bAllowPlayli
  * @name checkDynQuery
  * @kind function
  * @param {string} query
- * @param {boolean} bAllowEmpty - [=false] If false, empty queries are non-valid
- * @param {boolean} bAllowSort - [=false] If false, queries with 'SORT BY' expressions are non-valid
- * @param {boolean} bAllowPlaylist - [=false] If false, queries with '#PLAYLIST#' expressions are non-valid
+ * @param {object} options
+ * @param {boolean} options.bAllowEmpty - [=false] If false, empty strings are non-valid or passing only a 'SORT BY' expression without 'ALL'
+ * @param {boolean} options.bAllowSort? - [=false] If false, strings with 'SORT BY' expressions are non-valid
+ * @param {boolean} options.bAllowPlaylist? - [=false] If false, strings with '#PLAYLIST#' expressions are non-valid
  * @returns {boolean}
  */
-function checkDynQuery(query, bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false) {
-	return hasQueryExpression(query) && query.count('#') >= 2 || checkQuery(query, bAllowEmpty, bAllowSort, bAllowPlaylist);
+function checkDynQuery(query, { bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false } = {}) {
+	return hasQueryExpression(query) && query.count('#') >= 2 || checkQuery(query, { bAllowEmpty, bAllowSort, bAllowPlaylist });
 }
 
 /**
@@ -672,6 +676,23 @@ function stripSort(query) {
 	return queryNoSort.trim();
 }
 stripSort.re = [/ ?SORT\s+BY\s+/, / ?SORT\s+DESCENDING\s+BY\s+/, / ?SORT\s+ASCENDING\s+BY\s+/];
+
+/**
+ * Splits query into query and sort parts and checks if it's a valid one
+ *
+ * @function
+ * @name splitQuerySort
+ * @kind function
+ * @param {string} query
+ * @param {object} options
+ * @param {boolean} options.bAllowEmpty - [=false] If false, empty strings are non-valid or passing only a 'SORT BY' expression without 'ALL'
+ * @param {boolean} options.bAllowSort? - [=false] If false, strings with 'SORT BY' expressions are non-valid
+ * @param {boolean} options.bAllowPlaylist? - [=false] If false, strings with '#PLAYLIST#' expressions are non-valid
+ * @returns {{query: string, sort: {direction: number, tf: FbTitleFormat, tag: string, expression: string}|null, valid: Boolean}}
+ */
+function splitQuerySort(query, { bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false } = {}) {
+	return { query: stripSort(query), sort: getSortObj(query), valid: isQuery(query, { bAllowEmpty, bAllowSort, bAllowPlaylist }) };
+}
 
 /**
  * Process a sort or query string and outputs a sort object with direction, TF and tags
@@ -719,15 +740,23 @@ function hasQueryExpression(query) {
  * @name isQuery
  * @kind function
  * @param {string} query
- * @param {boolean} bAllowEmpty - If false, empty strings are non-valid
- * @param {boolean} bAllowSort? - If false, strings with 'SORT BY' expressions are non-valid
- * @param {boolean} bAllowPlaylist? - If false, strings with '#PLAYLIST#' expressions are non-valid
+ * @param {object} options
+ * @param {boolean} options.bAllowEmpty - [=false] If false, empty strings are non-valid or passing only a 'SORT BY' expression without 'ALL'
+ * @param {boolean} options.bAllowSort? - [=false] If false, strings with 'SORT BY' expressions are non-valid
+ * @param {boolean} options.bAllowPlaylist? - [=false] If false, strings with '#PLAYLIST#' expressions are non-valid
  * @returns {boolean}
  */
-function isQuery(query, bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false) {
+function isQuery(query, { bAllowEmpty = false, bAllowSort = false, bAllowPlaylist = false } = {}) {
 	let bPass = true;
-	if (query && query.length) {
-		bPass = hasQueryExpression(query) && checkQuery(query, false, bAllowSort, bAllowPlaylist);
+	if (query) { query = query.trim(); }
+	if (query.length) {
+		const queryNoSort = bAllowSort ? stripSort(query) : '';
+		const isOnlySort = bAllowSort && queryNoSort.length === 0;
+		bPass = isOnlySort
+			? bAllowEmpty
+				? checkQuery(query, { bAllowEmpty, bAllowSort, bAllowPlaylist })
+				: false
+			: hasQueryExpression(query) && checkQuery(query, { bAllowEmpty, bAllowSort, bAllowPlaylist });
 	} else if (!bAllowEmpty) { bPass = false; }
 	return bPass;
 }

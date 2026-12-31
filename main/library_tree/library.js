@@ -1,5 +1,5 @@
 ﻿'use strict';
-//25/11/26
+//15/12/26
 
 /* global panel:readable, ppt:readable, $:readable, sbar:readable, pop:readable, img:readable, but:readable, lib:readable, search:readable, setSelection:readable, ui:readable, Language:readable */
 
@@ -534,7 +534,7 @@ class Library {
 		const processed = panel.processCustomTf(panel.getFilterQuery());
 		this.filterQuery = panel.processCustomTf(stripSort(processed));
 		this.filterSort = getSortObj(processed);
-		this.validFilter = isQuery(this.filterQuery, true);
+		this.validFilter = isQuery(this.filterQuery, { bAllowEmpty: true });
 		if (!this.validFilter) { console.log(window.FullPanelName + ' - Non valid query:' + this.filterQuery); }
 	}
 
