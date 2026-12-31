@@ -1,4 +1,6 @@
-﻿body {color:WindowText; background-color:Menu; font:caption;}
+﻿/* <!-- 31/12/26 --> */
+/* Regorxxx <- Html dark theme -> */
+body {color:WindowText; background-color:Menu; font:caption;}
 input {font:caption; border:1px solid #7A7A7A; width:100%;}
 input:focus {outline:none !important; border:1px solid #0078D7;}
 input:hover:focus {outline:none !important; border:1px solid #0078D7;}
@@ -11,6 +13,7 @@ button:focus:hover {background:#e5f1fb; border:1px solid #0078D7; padding:3px;}
 button[disabled] {background:#CCCCCC; color:#EBEBE4;}
 /* --Suppress button:hover manually, since not() is not working =( */
 button[disabled]:hover {border:1px solid #ADADAD; padding:3px;}
+#btn_cnt_right {background: #5c5c5c;}
 .tooltip:link {color: #94c3ea;}
 .help {background-color:#4c4c4c;}
 .alignLeftH,

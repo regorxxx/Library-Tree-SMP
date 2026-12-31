@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html> <!-- 30/12/26 -->
+﻿<!DOCTYPE html> <!-- 31/12/26 -->
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
 
 <head>
@@ -21,6 +21,10 @@
 		var previewPlsTfCallback;
 		var previewSortTfCallback;
 		var previewDragDropCallback;
+		var styleColors = {
+			row: '#f2f2f2',
+			altRow: '#E8E8E8',
+		}
 		// Regorxxx ->
 		try { parsed_args = window.external.dialogArguments.toArray(); } catch (e) { }
 		if (parsed_args) {
@@ -44,6 +48,7 @@
 		}
 		// Check for user's dark mode preference
 		function loadStyles(style, version) {
+			// CSS
 			var styleLink = document.createElement('link');
 			styleLink.rel = 'stylesheet';
 			styleLink.type = 'text/css';
@@ -54,6 +59,13 @@
 			}
 			var head = document.getElementsByTagName("head")[0];
 			head.appendChild(styleLink);
+			// Variables
+			switch (style) {
+				case 'dark': {
+					styleColors.row = '#737373';
+					styleColors.altRow = '#6a6a6a';
+				}
+			}
 		}
 	</script>
 </head>
@@ -2131,7 +2143,7 @@
 						// Regorxxx <- Add help to filter tab | Filter non-relevant functions at help | UI cleanup
 						if (tb === 'syntax' || tb === 'syntaxFilter' || tb == 'syntaxView') {
 							headerCell.style.background = 'green';
-							headerCell.style.color = '#f2f2f2';
+							headerCell.style.color = styleColors.row;
 						}
 						// Regorxxx ->
 					}
@@ -2145,9 +2157,9 @@
 						cell.innerHTML = cells[i][j];
 						// Regorxxx <- Add help to filter tab | Filter non-relevant functions at help | UI cleanup
 						if (tb === 'syntax' || tb === 'syntaxFilter' || tb == 'syntaxView') {
-							cell.style.background = i % 2 === 1 ? '#f2f2f2' : '#E8E8E8';
+							cell.style.background = i % 2 === 1 ? styleColors.row : styleColors.altRow;
 						} else {
-							if (i % 2 == 1) { cell.style.background = '#E8E8E8'; }
+							if (i % 2 == 1) { cell.style.background = styleColors.altRow; }
 						}
 						// Regorxxx ->
 						if (tb === 'imageFormat' && i === imgStylesLen) { cell.style.borderBottom = "1px solid green"; } // Regorxxx <- Effect per art type ->
