@@ -1,5 +1,5 @@
 ﻿'use strict';
-//19/12/26
+//15/12/26
 
 /* global $:readable */
 /* global folders:readable */ // helpers\helpers_xxx.js
@@ -448,9 +448,9 @@ let properties = [
 	['Toolbar: Header Show Source', false, 'headerTitleShowSource'],
 	// Regorxxx ->
 
-	['Nowplaying Highlight', false, 'highLightNowplaying'],
+	['Nowplaying Highlight', true, 'highLightNowplaying'],
 	['Nowplaying Highlight Last', false, 'highLightNowplayinglast'],
-	['Nowplaying Indicator', false, 'nowPlayingIndicator'],
+	['Nowplaying Indicator', true, 'nowPlayingIndicator'],
 	['Nowplaying Indicator Last', false, 'nowPlayingIndicatorLast'],
 	['Nowplaying Sidemarker', false, 'nowPlayingSidemarker'],
 	['Nowplaying Sidemarker Last', false, 'nowPlayingSidemarkerLast'],
@@ -547,8 +547,8 @@ let properties = [
 	['Statistics Titleformat First Played', _b('$date(' + _t(globTags.sortFirstPlayed) + ')'), 'tfFirstPlayed'],
 	['Statistics Titleformat Last Played', _b('$date(' + _t(globTags.sortLastPlayed) + ')'), 'tfLastPlayed'],
 	['Statistics Titleformat Playcount DataPinningScheme|Field', '%ARTIST%%ALBUM%%DISCNUMBER%%TRACKNUMBER%%TITLE%%DATE%|' + _t(globTags.playCount), 'tfPc'],
-	['Statistics Titleformat Rating', '[$if2(' + _t(globTags.rating) + ',%2003_RATING%)]', 'tfRating'],
-	['Statistics Titleformat Loved', '[$if2(' + _t(globTags.feedback) + ',%2003_LOVED%,%LFM_LOVED%)]', 'tfLoved'],
+	['Statistics Titleformat Rating', '[$if3(' + _t(globTags.rating) + ',%2003_RATING%)]', 'tfRating'],
+	['Statistics Titleformat Loved', '[$if3(' + _t(globTags.feedback) + ',%2003_LOVED%,%LFM_LOVED%)]', 'tfLoved'],
 	['Statistics Titleformat Track Country Flag', _b(_t('COUNTRYFLAG_EMOJI')), 'tfTrackCountryFlag'],
 	['Statistics Titleformat Artist Country Flag', _b(_t('COUNTRYFLAG_ARTIST_EMOJI')), 'tfArtistCountryFlag'],
 	['Statistics Titleformat Track Country ISO', _b(_t('COUNTRYFLAG_ISO2')), 'tfTrackCountryIso'],
@@ -563,7 +563,7 @@ let properties = [
 	['Statistics Titleformat Custom-3 (avg)', '$min($add($select($add(' + _t(globTags.feedback) + ',%2003_LOVED%,%LFM_LOVED%,2),-10,0,10),$select(' + _t(globTags.rating) + ',0,2,5,7,10)),10)', 'tfCustom3Avg'],
 	['Statistics Titleformat Custom-1 (p-mean)', '[%DYNAMIC RANGE%]', 'tfCustom1MeX'],
 	['Statistics Titleformat Custom-2 (p-mean)', '[' + _t(globTags.bpm) + ']', 'tfCustom2MeX'],
-	['Statistics Titleformat Custom-3 (p-mean)', '[$if2(' + _t(globTags.rating) + ',%2003_RATING%)]', 'tfCustom3MeX'],
+	['Statistics Titleformat Custom-3 (p-mean)', '[$if3(' + _t(globTags.rating) + ',%2003_RATING%)]', 'tfCustom3MeX'],
 	['Statistics Titleformat p-mean exponent', 3, 'expCustomMeX'],
 	['Statistics Titleformat Custom labels', 'Lyrics|Top Rated|Instrumental tracks|Avg. Dynamic Range|Avg. BPM|Avg. Score|Weighted-Dynamic Range|Weighted-BPM|Weighted-Rating', 'tfCustomLabels'],
 	['Statistics Titleformat Custom display values', '🧾|🔝⭐|🎻|<DR>|<BPM>|<⭐>|<DR>|<BPM>|<⭐>', 'tfCustomDisplayVal'],
@@ -574,7 +574,7 @@ let properties = [
 	['Statistics Titleformat Popularity', '[$meta(Track Statistics Last.fm,5[score])]', 'tfPopularity'],
 	['Statistics Tooltips Show', true, 'tooltipStatistics'],
 
-	['Theme', 0, 'theme'],
+	['Theme', 2, 'theme'],
 	['Theme Panel Source Use Received Item Image', false, 'recItemImage'],
 	['Theme Background Image', false, 'themeBgImage'],
 	['Theme Colour', 3, 'themeColour'],
