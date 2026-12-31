@@ -1,5 +1,5 @@
 ﻿'use strict';
-//06/12/26
+//29/12/26
 
 /* exported addEventListener, removeEventListener, removeEventListeners, removeEventListenerSelf, moveEventListener, registerAllCallbacks, runDelayedEventListeners */
 
@@ -439,6 +439,12 @@ window.NotifyThis = function NotifyThis(name, info) {
 	on_notify_data(name, info);
 };
 
+if (typeof BroadcastChannel !== 'undefined') {
+	const notifications = new BroadcastChannel('NotifyOthers');
+	notifications.onmessage = ({ data }) => on_notify_data(data.name, data.info);
+	window.NotifyOthers = (name, info) => notifications.postMessage({ name, info });
+}
+
 function runDelayedEventListeners(allowed) {
 	const events = allowed
 		? new Set(Array.isArray(allowed) ? allowed : [allowed])
@@ -448,7 +454,6 @@ function runDelayedEventListeners(allowed) {
 	});
 	callbacks._stack.length = 0;
 }
-
 
 /*
 	Integration
