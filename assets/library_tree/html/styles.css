@@ -1,0 +1,766 @@
+﻿body,
+html {
+	height: 100%;
+	margin: 0;
+}
+
+/* Regorxxx <- Accessibility improvements converting elements to buttons */
+.tablink {
+	background-color: #e5e5e5;
+	overflow: hidden;
+	font: 1em Arial, serif;
+}
+
+.tablink button {
+	margin: 0;
+	background-color: #555;
+	color: white;
+	text-align: center;
+	float: left;
+	border: none;
+	border-bottom: 2px solid #d0d0d0;
+	outline: none;
+	cursor: pointer;
+	padding: 0.31em 2px;
+	min-width: 9.0909%;
+	/* 100 / 11 tabs */
+	max-width: 13%;
+}
+
+.tablink button:hover {
+	padding: 0.31em 2px;
+	background-color: #777;
+}
+
+.tablink button:focus {
+	padding: 0.31em 2px;
+	background-color: #777;
+}
+
+.tablink button:focus button:hover {
+	padding: 0.31em 2px;
+	background-color: #777;
+}
+
+.tablink button:active {
+	border-style: none;
+	padding: 0.31em 2px;
+}
+
+/* Regorxxx -> */
+
+.tabcontent {
+	display: none;
+	padding: 1px;
+	overflow: hidden;
+}
+
+/* Regorxxx <- Fix global overflow problems -> */
+
+input[type="checkbox"] {
+	vertical-align: middle;
+	position: relative;
+	width: 17px;
+	height: 15px;
+	border: 0;
+	padding: 2px 1px;
+	margin: 5px 0;
+}
+
+input[type="checkbox"]:focus {
+	border: 1px solid #0078D7;
+	padding: 1px 0;
+}
+
+input[type="checkbox"]:hover:focus {
+	border: 1px solid #0078D7;
+	padding: 1px 0;
+}
+
+input[type="checkbox"]:hover {
+	border: 1px solid #000000;
+	padding: 1px 0;
+}
+
+input[readonly] {
+	background-color: #E1E1E1;
+}
+
+.checkbox_label {
+	padding: 0;
+	margin: 0;
+	vertical-align: middle;
+	margin-left: 0.31em;
+}
+
+input[type="radio"] {
+	vertical-align: middle;
+	position: relative;
+	width: 17px;
+	height: 15px;
+	border: 0;
+	padding: 2px 1px;
+	margin: 5px 0;
+}
+
+input[type="radio"]:focus {
+	border: 1px solid #0078D7;
+	padding: 1px 0;
+}
+
+input[type="radio"]:hover:focus {
+	border: 1px solid #0078D7;
+	padding: 1px 0;
+}
+
+input[type="radio"]:hover {
+	border: 1px solid #000000;
+	padding: 1px 0;
+}
+
+.info1 {
+	padding: 0.7em 0 1.57em 0;
+}
+
+.info2 {
+	padding: 0.7em 0 0;
+}
+
+.info3 {
+	margin: 0 2% 0 0;
+	padding: 0;
+}
+
+.info4 {
+	padding: 0 0 0.31em;
+}
+
+.info4600 {
+	padding: 0 0 0.31em;
+	font-weight: 600;
+}
+
+.info5 {
+	padding: 0.7em 0 0.31em;
+}
+
+.info5600 {
+	padding: 0.7em 0 0.31em;
+	font-weight: 600;
+}
+
+.info6 {
+	padding: 1.25em 0 0.7em;
+}
+
+.info7 {
+	padding: 1em 0 0 0;
+}
+
+.info8 {
+	padding: 1.25em 0 0;
+}
+
+.info9 {
+	padding: 1.25em 20% 0 0;
+}
+
+.info1,
+.info2,
+.info3,
+.info4,
+.info4600,
+.info5,
+.info5600,
+.info6,
+.info7,
+.info8,
+.info9 {
+	word-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+.input_cnt1 {
+	padding-top: 0.31em;
+	padding-bottom: 0.31em;
+}
+
+.input_cnt2 {
+	padding-top: 0.7em;
+	padding-bottom: 0.31em;
+}
+
+.input_cnt3 {
+	padding-top: 0.7em;
+}
+
+.input_cnt4 {
+	padding-bottom: 0.44em;
+}
+
+.input_cnt5 {
+	margin: 5px 0
+}
+
+.input3 {
+	width: 3em;
+}
+
+.input7 {
+	width: 7.5%;
+}
+
+.input15 {
+	width: 15%;
+}
+
+.input21 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 21%;
+	margin-left: 2%;
+	margin-right: 0;
+}
+
+.input35 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 35%;
+	margin-bottom: 0.31em;
+}
+
+.input40 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 40%;
+	margin-left: 5%;
+}
+
+.input70 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 70%;
+}
+
+.input71 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 71%;
+	margin-left: 2%;
+}
+
+.input75 {
+	display: block;
+	width: 75%;
+}
+
+.input98 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 98%;
+}
+
+.input99 {
+	display: inline-block;
+	vertical-align: middle;
+	width: 98%;
+	border: none !important;
+	background: none;
+}
+
+.inputFull {
+	display: block;
+	width: 35%;
+}
+
+.inp_label1 {
+	display: block;
+	padding-top: 0em;
+	margin: 0.31em 0;
+}
+
+.inp_label2 {
+	padding-left: 0.46em;
+}
+
+.btn_cnt {
+	padding: 0.7em 1em;
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	left: 0;
+	z-index: 2;
+}
+
+/* Regorxxx <- Fix global overflow problems -> */
+#btn_cnt_right {
+	background: #e5e5e5;
+	border-top: 1px solid #d0d0d0;
+	text-align: right;
+}
+
+#btn_cnt_left {
+	text-align: left;
+}
+
+#btn_cnt_center {
+	text-align: center;
+}
+
+#mainMargin {
+	margin: 0 2%
+}
+
+.alignLeftH {
+	width: 23%;
+	margin-left: 4%;
+	padding: 1.01em 0 0.31em;
+	float: left;
+}
+
+.alignRightH {
+	padding: 1.01em 0 0.31em;
+	float: left;
+}
+
+.div_text1 {
+	padding: 1.01em 0 0.31em;
+}
+
+.div_text2 {
+	padding: 0.7em 0 0.31em;
+}
+
+.div_text3 {
+	padding: 1.01em 0 0.7em 0;
+}
+
+.div_text4 {
+	padding: 1.25em 0 0.7em;
+}
+
+.div_text6 {
+	padding: 1.25em 0 0.31em;
+}
+
+.div_text7 {
+	padding: 1.01em 0 0;
+}
+
+.alignLeftH,
+.alignRightH,
+.div_text1,
+.div_text2,
+.div_text3,
+.div_text4,
+.div_text6,
+.div_text7 {
+	font: bold 1.15em Segoe UI, serif;
+	color: #0066cc;
+	word-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+.dropbtn {
+	white-space: nowrap;
+	width: 100%;
+	background-color: #8994bc;
+	color: black;
+	text-decoration: none;
+	padding: 0.13em 5px;
+	border: none;
+	cursor: pointer;
+	outline: 2px groove #a3a9c0;
+	outline-offset: -1px;
+}
+
+.dropbtnRed {
+	white-space: nowrap;
+	width: 100%;
+	background-color: #b48b8b;
+	color: black;
+	text-decoration: none;
+	padding: 0.13em 5px;
+	border: none;
+	cursor: pointer;
+	outline: 2px groove #b79898;
+	outline-offset: -1px;
+}
+
+.dropbtnBlue {
+	white-space: nowrap;
+	width: 100%;
+	background-color: #d288cb;
+	color: black;
+	text-decoration: none;
+	padding: 0.13em 5px;
+	border: none;
+	cursor: pointer;
+	outline: 2px groove #d49ecf;
+	outline-offset: -1px;
+}
+
+.dropbtnLight {
+	white-space: nowrap;
+	width: 100%;
+	color: black;
+	text-decoration: none;
+	padding: 0.13em 5px;
+	border: none;
+	cursor: pointer;
+	outline: 2px groove #4b4b4b;
+	outline-offset: -1px;
+}
+
+.dropbtn:after {
+	font-family: FontAwesome, serif;
+	content: "\f107";
+	padding-left: 0.5em;
+	padding-right: 0.19em;
+}
+
+.dropbtnLight:after,
+.dropbtnRed:after,
+.dropbtnBlue:after {
+	font-family: FontAwesome, serif;
+	content: "\f107";
+	padding-left: 0.5em;
+	padding-right: 0.19em;
+}
+
+.dropdown {
+	margin-left: 1px;
+	margin-top: 10px;
+	position: relative;
+	display: inline-block;
+	padding-right: 0px;
+}
+
+.dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: #f9f9f9;
+	min-width: 10em;
+	white-space: nowrap;
+	box-shadow: 0 8px 1.01em 0 rgba(0, 0, 0, 0.2);
+	zoom: 1;
+	filter: progid:DXImageTransform.Microsoft.Shadow(Color=#eeeeee, Strength=5, Direction=0),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#eeeeee, Strength=5, Direction=270),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#cecece, Strength=10, Direction=90),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#cecece, Strength=10, Direction=180);
+	z-index: 1;
+}
+
+.dropdown-content a {
+	padding: 0.13em 5px;
+	color: black;
+	text-decoration: none;
+	display: block;
+}
+
+.dropdown-content a:hover {
+	background-color: #f1f1f1;
+}
+
+.dropdown .dropdown-content {
+	display: none;
+}
+
+.dropbtn:hover {
+	background-color: #4CAF50;
+}
+
+.dropbtnLight:hover {
+	background-color: Gainsboro;
+}
+
+.dropbtnRed:hover {
+	background-color: rgb(206, 67, 67);
+}
+
+.dropbtnBlue:hover {
+	background-color: rgb(54, 74, 250);
+}
+
+.dropbtn[disabled],
+.dropbtnBlue[disabled],
+.dropbtnRed[disabled],
+.dropbtnLight[disabled] {
+	color: black;
+	background-color: rgb(222, 222, 222);
+	outline: 1px solid rgb(230, 230, 230);
+	outline-offset: -1px;
+}
+
+.dropbtn[disabled]:hover,
+.dropbtnBlue[disabled]:hover,
+.dropbtnRed[disabled]:hover,
+.dropbtnLight[disabled]:hover {
+	background-color: rgb(200, 200, 200);
+}
+
+.dropArrow {
+	display: inline-block;
+	font-family: FontAwesome, serif;
+	padding-left: 0.5em;
+	padding-right: 0.19em;
+}
+
+.pad {
+	height: 1.57em;
+}
+
+.stub {
+	border: 0;
+	vertical-align: middle;
+	margin-bottom: 0.2em;
+}
+
+table {
+	width: 100%;
+	text-align: center;
+	border-collapse: collapse;
+	border: 1px solid Gainsboro;
+	empty-cells: show;
+}
+
+th {
+	font: bold 100% Segoe UI, serif;
+	color: green;
+	border: 0;
+}
+
+td {
+	padding-right: 5px;
+	border: 0;
+}
+
+tr {
+	border: 0;
+}
+
+.table77 {
+	width: 76.5%;
+}
+
+.table95 {
+	width: 95%;
+}
+
+.table98 {
+	line-height: 1.62em;
+	text-align: left;
+	vertical-align: top;
+	border: 1px solid Gainsboro;
+}
+
+.column12 {
+	width: 12%;
+}
+
+.column14 {
+	width: 14%;
+}
+
+.column16 {
+	width: 16%;
+}
+
+.column23 {
+	width: 23%;
+}
+
+.column25 {
+	width: 25%;
+}
+
+.column27 {
+	width: 27%;
+}
+
+.column29 {
+	width: 29%;
+}
+
+.column32 {
+	width: 32%;
+}
+
+.column33 {
+	width: 33%;
+}
+
+.column38 {
+	width: 38%;
+}
+
+.column41 {
+	width: 41%;
+}
+
+.column50 {
+	width: 50%;
+}
+
+.column61 {
+	width: 61%;
+}
+
+.column70 {
+	width: 66%;
+}
+
+.column12,
+.column14,
+.column16,
+.column23,
+.column25,
+.column27,
+.column29,
+.column32,
+.column33,
+.column38,
+.column41,
+.column50,
+.column61,
+.column70 {
+	margin: 0;
+	padding: 0;
+	float: left;
+}
+
+.row:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+.presetHeader {
+	color: green;
+}
+
+.if {
+	padding-right: 0;
+	color: #8994bc;
+}
+
+.ifnot {
+	padding-right: 0;
+	color: #b48b8b;
+}
+
+.then {
+	padding-right: 0;
+	color: #d288cb;
+}
+
+
+/* Regorxxx <- Allow inline links for navigation | Accessibility improvements converting elements to buttons */
+.internalLink {
+	border-bottom: 1px dotted rgb(0, 0, 0);
+	cursor: pointer;
+}
+
+button.internalLink {
+	border: 1px dotted rgb(0, 0, 0);
+	cursor: pointer;
+}
+
+/* Regorxxx -> */
+
+/* Regorxxx <- Add tooltip to links */
+.tooltip {
+	position: relative;
+	display: inline-block;
+	border-bottom: 1px dotted rgb(0, 0, 0);
+}
+
+.tooltip .tooltiptext {
+	visibility: hidden;
+	width: 150%;
+	background-color: #555;
+	color: #fff;
+	text-align: center;
+	border-radius: 6px;
+	padding: 6px 2px;
+	position: absolute;
+	z-index: 1;
+	bottom: 125%;
+	left: 0%;
+	opacity: 0;
+	line-height: 1.4;
+	transition: opacity 0.3s;
+}
+
+.tooltip .tooltiptext::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -5px;
+	border-width: 5px;
+	border-style: solid;
+	border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+	visibility: visible;
+	filter: alpha(opacity=85);
+	opacity: 0.85;
+}
+
+/* Regorxxx -> */
+
+/* Regorxxx <- Add TF preview */
+.tooltipInput {
+	position: relative;
+}
+
+.tooltipInput .tooltiptext {
+	visibility: hidden;
+	width: 95%;
+	background-color: #555;
+	color: #fff;
+	text-align: center;
+	border-radius: 6px;
+	padding: 6px 2px;
+	position: absolute;
+	z-index: 1;
+	bottom: 125%;
+	left: 0%;
+	opacity: 0;
+	line-height: 1.4;
+	transition: opacity 0.3s;
+}
+
+.tooltipInput .tooltiptext::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -5px;
+	border-width: 5px;
+	border-style: solid;
+	border-color: #555 transparent transparent transparent;
+}
+
+.tooltipInput:hover .tooltiptext {
+	visibility: visible;
+	filter: alpha(opacity=85);
+	opacity: 0.85;
+}
+
+/* Regorxxx -> */
+
+ul {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* Regorxxx <- Help text */
+.help {
+	background-color:Gainsboro;
+	display:none;
+	padding:0.7em;
+}
+/* Regorxxx -> */

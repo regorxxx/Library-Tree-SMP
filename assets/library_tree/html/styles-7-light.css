@@ -11,3 +11,4 @@ button:focus:hover {background:#e5f1fb; border:1px solid #0078D7; padding:3px;}
 button[disabled] {background:#CCCCCC; color:#EBEBE4;}
 /* --Suppress button:hover manually, since not() is not working =( */
 button[disabled]:hover {border:1px solid #ADADAD; padding:3px;}
+.dropbtn {background-color: #8994bc; outline: 2px groove #a3a9c0;}

@@ -1,5 +1,5 @@
 ﻿'use strict';
-//25/11/26
+//30/12/26
 
 /* global ppt:readable, $:readable, WshShell:readable */
 /* global folders:readable, soFeat:readable */
@@ -22,7 +22,7 @@ class PopUpBox {
 				: []
 		);
 		// Regorxxx ->
-		utils.ShowHtmlDialog(0, this.configHtmlCode, {
+		utils.ShowHtmlDialog(0, this.configHtml, {
 			data: [cfg, ppt, cfgWindow, okCallback, void (0), folders.xxx + 'assets\\library_tree\\html', playlistIds, previewTfCallback, previewViewTfCallback, previewPlsTfCallback, previewSortTfCallback, previewQueryCallback, previewDragDropCallback], // Regorxxx <- Root path | Preset rules | TF preview ->
 			resizable: true
 		});
@@ -35,16 +35,11 @@ class PopUpBox {
 	}
 
 	getHtmlCode() {
-		let cssPath = folders.xxx + '/assets/library_tree/html/'; // Regorxxx <- change file structure ->
-		if (this.getWindowsVersion() === '6.1') {
-			cssPath += 'styles7.css';
-		} else {
-			cssPath += 'styles10.css';
-		}
-		this.configHtmlCode = $.getAsset('\\html\\config.html').replace(/href="styles10.css"/i, `href="${cssPath}"`);
-		this.inputHtmlCode = $.getAsset('\\html\\input.html').replace(/href="styles10.css"/i, `href="${cssPath}"`);
-		this.messageHtmlCode = $.getAsset('\\html\\messageBox.html').replace(/href="styles10.css"/i, `href="${cssPath}"`);
-		this.confirmHtmlCode = $.getAsset('\\html\\confirm.html').replace(/href="styles10.css"/i, `href="${cssPath}"`);
+		const cssPath = folders.xxx + '/assets/library_tree/html/styles-' + (this.getWindowsVersion() === '6.1' ? '7' : '10') + '-light.css'; // Regorxxx <- change file structure ->
+		this.configHtml = 'file://' + folders.xxx + 'assets\\library_tree\\html\\config.html';
+		this.inputHtmlCode = $.getAsset('\\html\\input.html').replace(/href="styles-10-light.css"/i, `href="${cssPath}"`);
+		this.messageHtmlCode = $.getAsset('\\html\\messageBox.html').replace(/href="styles-10-light.css"/i, `href="${cssPath}"`);
+		this.confirmHtmlCode = $.getAsset('\\html\\confirm.html').replace(/href="styles-10-light.css"/i, `href="${cssPath}"`);
 	}
 
 	getWindowsVersion() {

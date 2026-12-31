@@ -1,0 +1,45 @@
+﻿body {color:Gainsboro; background-color:#3c3c3c; font:caption;}
+input {font:caption; border:1px solid #7A7A7A; width:100%;}
+input[type="text"] {background-color:#fbfbfb;}
+input:focus {outline:none !important; border:1px solid #5ea3dc;}
+input:hover:focus {outline:none !important; border:1px solid #5ea3dc;}
+input:hover {outline:none !important; border:1px solid #000000;}
+label {font:caption;}
+button {font:caption; background:#535353; color:#E1E1E1; border:1px solid #ADADAD; margin:5px; padding:3px; width:auto; min-width:70px; display:inline-block;}
+button:focus {outline:none !important; border:2px solid #5ea3dc; padding:2px;}
+button:hover {background:#e5f1fb; outline:none !important; border:1px solid #5ea3dc; padding:3px;}
+button:focus:hover {background:#e5f1fb; outline:none !important; border:2px solid #5ea3dc; padding:2px;} span {display:inline-block; padding-right:10px;}
+button[disabled] {background:#CCCCCC; color:#EBEBE4;}
+/* --Suppress button:hover manually, since not() is not working =( */
+button[disabled]:hover {border:1px solid #ADADAD; padding:3px;}
+.tooltip:link {color: #94c3ea;}
+.help {background-color:#4c4c4c;}
+.alignLeftH,
+.alignRightH,
+.div_text1,
+.div_text2,
+.div_text3,
+.div_text4,
+.div_text6,
+.div_text7 {color: #8db1d4;}
+.presetHeader,
+th {color: rgb(75, 169, 75);}
+.if {color: #5a7eff;}
+.ifnot {color: #b43d3d;}
+.then {color: #d26bc8;}
+.dropbtn {background-color: #5a7eff;color: black;outline: 2px groove #a3a9c0;}
+.dropbtnRed {background-color: #b43d3d; color: black; outline: 2px groove #b79898;}
+.dropbtnBlue {background-color: #d26bc8; color: black; outline: 2px groove #d49ecf;}
+.dropbtnLight {color: black;outline: 2px groove #4b4b4b;}
+.dropdown-content {
+	color: #f4f4f4;
+	background-color: #6a6a6a;
+	box-shadow: 0 8px 1.01em 0 rgba(0, 0, 0, 0.2);
+	filter: progid:DXImageTransform.Microsoft.Shadow(Color=#414141, Strength=5, Direction=0),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#414141, Strength=5, Direction=270),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#414141, Strength=10, Direction=90),
+		progid:DXImageTransform.Microsoft.Shadow(Color=#414141, Strength=10, Direction=180);
+}
+.dropbtn:link {color: white;}
+.dropbtnRed:link {color: white;}
+.dropbtnBlue:link {color: white;}

@@ -105,6 +105,8 @@ class PanelProperties {
 
 let properties = [
 	['- Show Html Dialog Unsupported-0 Supported-1 Autocheck-2', 2, 'isHtmlDialogSupported'],
+	['- Show Html Dark Mode', true, 'htmlDark'], // Regorxxx <- Html dark mode ->
+	['- Draw mode: GDI (0), D2D (1)', 1, 'drawMode'], // Regorxxx <- GDI/D2D draw mode ->
 	['Action Mode', 0, 'actionMode'],
 	['Alt-Click Action', 3, 'altClickAction'], // Regorxxx <- Add to default (0), Add to current (1), Add to queue (2), Send top tracks to default (3), Send top tracks to current (4) , Add top tracks to default (5), Add top tracks to current (6) ->
 
@@ -638,7 +640,6 @@ let properties = [
 	['Filter remove duplicates', false, 'filterDupl'],
 	['Filter show duplicates ', false, 'showDupl'],
 	// Regorxxx ->
-	['- Draw mode: GDI (0), D2D (1)', 1, 'drawMode'], // Regorxxx <- GDI/D2D draw mode ->
 	['Automatically check updates', globSettings.bAutoUpdateCheck, 'bAutoUpdateCheck'], // Regorxxx <- Update checks ->
 	['Image mouse rectangle selection on album art', true, 'selRectArt'], // Regorxxx <- Selection rectangle on art view ->
 	// Regorxxx <- Customizable quicksearch timer
