@@ -1,5 +1,5 @@
 ﻿'use strict';
-//14/12/26
+//29/12/26
 
 /* global ui:readable, panel:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, search:readable, men:readable, vk:readable, lib:readable, popUpBox:readable, explorer:readable */
 /* global globSettings:readable, folders:readable */
@@ -1190,14 +1190,11 @@ class MenuItems {
 					func: () => {
 						if (panel.imgView && ppt.albumArtNodeCollage) { img.clearCache(); } // Regorxxx <- Branch collage art ->
 						const curr = new Set(panel.getFilterIdx());
-						if (curr.has(i) && curr.size === 1) { return; }
-						if (vk.k('shift') && i !== 0) {
-							if (curr.has(i)) {
-								curr.delete(i); panel.setFilter([...curr].join('|'));
-							} else { curr.add(i); panel.setFilter([...curr].join('|')); }
-						} else {
-							panel.setFilter(i);
-						}
+						if (curr.isEqual(new Set([i]))) { panel.setFilter(0); return; }
+						if (vk.k('shift') && i !== 0 && !curr.isEqual(new Set([0]))) {
+							if (curr.has(i)) { curr.delete(i); panel.setFilter([...curr].join('|')); }
+							else { curr.add(i); panel.setFilter([...curr].join('|')); }
+						} else { panel.setFilter(i); }
 					},
 					checkItem: i == panel.filter.menu.length && !ppt.reset,
 					checkRadio: panel.hasFilter(i) && i < panel.filter.menu.length,
