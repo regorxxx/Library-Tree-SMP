@@ -1,5 +1,5 @@
 ﻿'use strict';
-//10/12/26
+//23/12/26
 
 /* exported colorBlind, colorbrewer, LEFT, RIGHT, CENTRE, DT_CENTER, SF_CENTRE, LM, TM, nextId, _tt, blendColors, lightenColor, darkenColor, tintColor, opaqueColor, invert, _gdiFont, removeIdFromStr, _textWidth, _textHeight, _textLines, _textLinesWrap, popup, applyAsMask, applyMask, getRed, getBlue, getGreen, getAlpha, applyEffectAsMask, applyEffect, applyEffectAsMaskEffect, createShapeMaskFrom */
 
@@ -330,10 +330,10 @@ function clampRGB(c) {
 	return Math.max(Math.min(c, 255), 0);
 }
 
-function colTo32Bit(c) {
-	if (c < 0) { return c + 4294967296; }
-	else if (c > 4294967296) { return c - 4294967296; }
-	else { return c; }
+function colTo32Bit(color) {
+	if (color < 0) { return color + 4294967296; }
+	else if (color > 4294967296) { return color - 4294967296; }
+	else { return color; }
 }
 
 function RGBA(r, g, b, a) {

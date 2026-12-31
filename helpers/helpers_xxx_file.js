@@ -1,5 +1,5 @@
 ﻿'use strict';
-//13/11/26
+//22/12/26
 
 /* exported _getNameSpacePath, _deleteFolder, _copyFile, _recycleFile, _restoreFile, _saveFSO, _saveSplitJson, _jsonParseFileSplit, _jsonParseFileCheck, _parseAttrFile, _explorer, getFiles, _run, _runHidden, _exec, editTextFile, findRecursiveFile, findRelPathInAbsPath, sanitizePath, sanitize, UUID, created, getFileMeta, popup, getPathMeta, testPath, youTubeRegExp, _isNetwork, findRecursiveDirs, _copyFolder, _renameFolder, _copyDependencies, _moveFile, _foldPath, _getClipboardData, _setClipboardData, _deleteFilesByMask, sortFiles, imgAllowedExt, getDrives, getDrive, getShortPath */
 
@@ -830,10 +830,11 @@ function _runCmd(command, bWait = false, iShow = 0) {
 }
 
 function _exec(command, args, rate = 50) {
+	args = typeof args === 'number' || typeof args === 'string' && args ? ' ' + args : '';
 	if (utils.RunCmdAsyncV2) {
-		return utils.RunCmdAsyncV2(command, ' ' + args);
+		return utils.RunCmdAsyncV2(command, args);
 	} else {
-		const execObj = WshShell.Exec(_q(command) + ' ' + args);
+		const execObj = WshShell.Exec(_q(command) + args);
 		const parentId = getProcessID('foobar2000.exe');
 		if (parentId !== null) { WshShell.AppActivate(parentId); }
 		return new Promise((res, rej) => {
@@ -846,7 +847,7 @@ function _exec(command, args, rate = 50) {
 							stdErr += execObj.StdErr.ReadAll();
 						}
 						clearInterval(intervalID);
-						rej(stdErr);
+						rej(stdErr); // NOSONAR
 						break;
 					}
 					case 1: {

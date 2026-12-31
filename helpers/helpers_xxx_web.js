@@ -621,7 +621,20 @@ function downloadFile(url, path, { referer = typeof url === 'string' ? url.split
 		if (_isFile(path)) { _moveFile(path, path + '.old'); }
 		let id = setInterval(() => { if (_isFile(path)) { clearInterval(id); id = null; _deleteFile(path + '.old'); resolve(path); } }, 50);
 		setTimeout(() => { if (id) { clearInterval(id); id = null; resolve(null); } }, 10000);
-		_runCmd('CMD /C ' + _q(_q(curl) + (timeout ? ' --connect-timeout ' + timeout + ' --max-time ' + timeout : '') + (retry ? ' --retry ' + retry + ' --retry-max-time ' + (timeout || 5) : '') + (referer ? ' --referer ' + _q(referer) : '') + ' -L -o ' + _q(_resolvePath(path) + '_') + ' ' + _q(url) + ' & MOVE ' + _q(_resolvePath(path) + '_') + ' ' + _q(path)), false);
+		_runCmd(
+			'CMD /C ' +
+			_q(
+				_q(curl) +
+				[
+					timeout ? '--connect-timeout ' + timeout + ' --max-time ' + timeout : '',
+					retry ? '--retry ' + retry + ' --retry-max-time ' + (timeout || 5) : '',
+					referer ? '--referer ' + _q(referer) : '',
+					'-L -o ' + _q(_resolvePath(path) + '_') + ' ' + _q(url)
+				].filter(Boolean).join(' ') +
+				' & MOVE ' + _q(_resolvePath(path) + '_') + ' ' + _q(path)
+			),
+			false
+		);
 	})
 		.catch(() => {
 			if (_isFile(path + '.old')) {
@@ -670,7 +683,6 @@ function downloadFileV2(url, path, { referer = typeof url === 'string' ? url.spl
 			}
 			return path || null;
 		});
-
 }
 
 // Curl + WshShell cmd or utils.RunCmdAsync for hidden background process
