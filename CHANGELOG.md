@@ -59,6 +59,7 @@
 
 ### Changed
 - Search: search history is now sorted by date (instead of alphabetically) by default. If legacy behavior is desired, check 'Search History sort by date' (properties panel).
+- Search: search history now shows only the first 5 entries and more can be found at 'More...' submenu.
 - Search: search menu is now opened on R. Click too (used when input box is not empty, since L. CLick clears it).
 - Views: default view patterns will now skip %COMMENT% usage for album sorting, unless explicitly enabled using a flag 'View By Use %COMMENT% on Defaults' (properties panel). Note after changing the flag, views need to be reset to default to apply. It will also survive updates. See [here](https://hydrogenaudio.org/index.php/topic,129076.msg1089035.html#msg1089035).
 - Views: cleanup of the default views TF list, hiding almost duplicated entries. For ex. 'View by Artist | Album (year)' and 'View by Artist | Album', only difference is date addition. They can still be restored at more settings.

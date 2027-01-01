@@ -1511,16 +1511,16 @@ class MenuItems {
 	searchHistoryMenu() {
 		sMenu.newMenu({});
 		// Regorxxx <- RegExp library search and menu cleanup | Syntax help
-		if (!search.menu.length) {
-			sMenu.newItem({
-				str: '- no search history -',
-				flags: MF_GRAYED,
-				separator: true
-			});
-		}
 		if (search.menu.length) {
+			let menuName;
 			for (let i = 0; i < search.menu.length; i++) {
+				if (i >= 5 && !menuName) {
+					sMenu.newItem({ separator: true });
+					menuName = 'More...\t[6-' + search.menu.length + ']';
+					sMenu.newMenu({ menuName });
+				}
 				sMenu.newItem({
+					menuName: menuName || search.baseMenu,
 					str: i < search.menu.length ? search.menu[i].search.trim().cut(80) : 'Clear history', // Regorxxx <- Cut and trim search history entries ->
 					func: () => this.setSearchHistory(i),
 					flags: i != 1 || search.menu.length ? MF_STRING : MF_GRAYED,
@@ -1528,6 +1528,12 @@ class MenuItems {
 				});
 			}
 			sMenu.newItem({ separator: true });
+		} else {
+			sMenu.newItem({
+				str: '- no search history -',
+				flags: MF_GRAYED,
+				separator: true
+			});
 		}
 		sMenu.newItem({
 			str: 'Save search as filter...',
