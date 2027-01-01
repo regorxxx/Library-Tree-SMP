@@ -1261,7 +1261,7 @@ class Panel {
 						if (this.isFileExplorerSource()) { ppt.libSource = 1; ppt.fixedPlaylist = false; }// Regorxxx <- File explorer mode ->
 						if (!ppt.presetLoadCurView && ppt.libSource === 3) { ppt.libSource = 0; }
 						ppt.countsRight = true;
-						ppt.itemShowStatistics = 1;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Duration');
 						ppt.nodeStyle = 3;
 						ppt.inlineRoot = true;
 						ppt.autoCollapse = true;
@@ -1385,7 +1385,7 @@ class Panel {
 						ppt.albumArtFlowMode = false;
 						ppt.albumArtLabelType = 2;
 						ppt.albumArtFlipLabels = true;
-						ppt.itemShowStatistics = 1;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Duration');
 						ppt.imgStyleFront = 1;
 						ppt.itemOverlayType = img.getOverlayIdxByType('year'); // Regorxxx <- New overlay styles ->
 						ppt.thumbNailSize = 2;
@@ -1535,7 +1535,7 @@ class Panel {
 						ppt.libSource = 3;
 						ppt.queueSorting = true;
 						ppt.countsRight = true;
-						ppt.itemShowStatistics = 7;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Playback queue');
 						ppt.inlineRoot = true;
 						ppt.autoCollapse = false;
 						ppt.treeAutoExpandSingle = false;
@@ -1562,7 +1562,7 @@ class Panel {
 						ppt.queueSorting = true;
 						ppt.countsRight = true;
 						ppt.nodeStyle = 1;
-						ppt.itemShowStatistics = 7;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Playback queue');
 						ppt.inlineRoot = true;
 						ppt.autoCollapse = false;
 						ppt.treeAutoExpandSingle = false;
@@ -1653,7 +1653,7 @@ class Panel {
 						ppt.rootNode = 0;
 						ppt.autoCollapse = false;
 						ppt.treeAutoExpandSingle = false;
-						ppt.itemShowStatistics = 2;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Duration');;
 						// UI
 						ppt.countsRight = true;
 						ppt.fullLineSelection = true;
@@ -1696,7 +1696,7 @@ class Panel {
 						ppt.rootNode = 0;
 						ppt.autoCollapse = false;
 						ppt.treeAutoExpandSingle = true;
-						ppt.itemShowStatistics = 2;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Duration');
 						ppt.rememberTree = false;
 						// UI
 						ppt.countsRight = true;
@@ -2072,7 +2072,7 @@ class Panel {
 				ppt.bookletIndicatorOverlayLast = ppt.bookletIndicatorOverlay;
 				ppt.bookletSidemarkerLast = ppt.bookletSidemarker;
 				// Regorxxx ->
-				ppt.itemShowStatistics = 7;
+				ppt.itemShowStatistics = pop.getStatisticsIdxByName('Playback queue');
 				ppt.highLightNowplaying = true;
 				ppt.nowPlayingIndicator = true;
 				ppt.nowPlayingSidemarker = true;
