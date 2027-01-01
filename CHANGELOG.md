@@ -82,6 +82,7 @@
 - HTML: minor improvements to reflection settings radio buttons behavior.
 - Album art: reworked automatic image caching size limits to be compatible with JSplitter v4.2.0+ or v3.9.0+ new memory management system. Feature is still compatible with old versions or other JS-Hosts.
 - Album art: branch collage art now also supports same-level branching ('¦'). New search mode-related view TFs use it.
+- Album Art: tooltips no longer hide stats when album art labels are set to 'none'. It now displays the full tooltip.
 - Syntax: $iterate{} now also allows backticks (`), in addition to single quotes ('), to escape the TF function. Syntax docs have been updated to reflect the change, along more examples and tips.
 - Readme: improved Quick help with more info regarding new features, playback queue and playlists source usage.
 - Helpers: updated helpers.

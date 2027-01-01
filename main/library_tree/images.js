@@ -1,5 +1,5 @@
 ﻿'use strict';
-//04/12/26
+//01/01/27
 
 /* global ui:readable, panel:readable, ppt:readable, $:readable, vk:readable, sbar:readable, pop:readable, pluralize:readable, lib:readable */
 /* global folders:readable, globTags:readable, soFeat:readable */
@@ -648,7 +648,7 @@ class Images {
 			if (tt.tt2) { tt.tt2 = panel.cleanMarkers(tt.tt2); } // Regorxxx <- Code cleanup ->
 		}
 		let text = tt.tt1 || '';
-		if (tt.tt2 && (panel.lines == 2 || panel.lines == 1 && this.labels.statistics)) { text += '\n' + tt.tt2; }
+		if (tt.tt2 && (panel.lines === 2 || panel.lines === 1 && this.labels.statistics)) { text += '\n' + tt.tt2; }
 		if (tt.tt3 && this.labels.statistics) { text += '\n' + tt.tt3; }
 		item.tt = {
 			text: text,
@@ -1180,7 +1180,10 @@ class Images {
 					else if (this.labels.hide && pop.highlight.row == 3 && ppt.frameImage) { this.drawImageFrame(gr, art, style, item, coords, ui.col.frameImgSel, cell); } // Regorxxx <- Zoom hover effect ->
 					if (ppt.flareImage) { this.drawImageEffect(gr, style, 'flare', coords); } // Regorxxx <- Flare hover effect ->
 				}
-				if (!this.labels.hide) {
+				// Regorxxx <- Show full tooltip with hidden labels
+				if (this.labels.hide) {
+					this.checkTooltip(gr, item, { x: -1, y1: -1, y2: -1, y3: -1, w: -1 }, { tt1: grp, tt2: lot, tt3: statisticsTt, tt4: statistics }, { font1: ui.font.group, font2: ui.font.lot, font3: statsFont }); // Regorxxx <- Improve statistics tooltip | Force tooltip if info is different than raw stats | Add emoji support ->
+				} else {
 					let type = 0;
 					if (panel.colMarker) { type = cell.bSel ? 2 : pop.highlight.text && cell.bHover ? 1 : 0; }
 					if (this.labels.overlay) {
@@ -1279,6 +1282,7 @@ class Images {
 						}
 					}
 				}
+				// Regorxxx ->
 			}
 		});
 		ui.drawTopBarUnderlay(gr, art); // Regorxxx <- Zoom hover effect ->

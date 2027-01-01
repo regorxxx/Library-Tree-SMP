@@ -1,5 +1,5 @@
 ﻿'use strict';
-//15/12/26
+//01/01/27
 
 /* global ui:readable, panel:readable, ppt:readable, lib:readable, but:readable, img:readable, search:readable, timer:readable, $:readable, men:readable, vk:readable, tooltip:readable, globFonts:readable, sbar:readable */
 
@@ -824,34 +824,29 @@ class Populate {
 				}
 				break;
 			}
+			// Regorxxx <- Show full tooltip with hidden labels
 			case panel.imgView: {
 				let trace1 = false;
 				let trace2 = false;
 				let trace3 = false;
-				if (img.labels.hide) {
-					text = panel.lines == 2 ? (ppt.albumArtFlipLabels ? item.lot + '\n' + item.grp : item.grp + '\n' + item.lot) : item.grp;
-					text = panel.cleanMarkers(text); // Regorxxx <- Code cleanup ->
-					text = text.replace(/&/g, '&&');
-					if (text != tooltip.Text) this.deactivateTooltip();
-				} else {
-					if (!item.tt) {
-						this.deactivateTooltip();
-						return;
-					}
-					trace1 = x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y1 && y <= item.tt.y1 + img.text.h;
-					trace2 = item.tt.y2 == -1 ? false : x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y2 && y <= item.tt.y2 + img.text.h;
-					trace3 = item.tt.y3 == -1 ? false : x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y3 && y <= item.tt.y3 + img.text.h;
-					text = trace1 || trace2 || trace3 ? item.tt.text : '';
-					text = panel.cleanMarkers(text); // Regorxxx <- Code cleanup ->
-					text = text.replace(/&/g, '&&');
-					if (text != tooltip.Text) this.deactivateTooltip();
-					if (!trace1 && !trace2 && !trace3 || !item.tt[1] && !item.tt[2] && !item.tt[3]) {
-						this.deactivateTooltip();
-						return;
-					}
+				if (!item.tt) {
+					this.deactivateTooltip();
+					return;
+				}
+				trace1 = x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y1 && y <= item.tt.y1 + img.text.h;
+				trace2 = item.tt.y2 == -1 ? false : x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y2 && y <= item.tt.y2 + img.text.h;
+				trace3 = item.tt.y3 == -1 ? false : x >= item.tt.x && x <= item.tt.x + item.tt.w && y >= item.tt.y3 && y <= item.tt.y3 + img.text.h;
+				text = trace1 || trace2 || trace3 || img.labels.hide ? item.tt.text : '';
+				text = panel.cleanMarkers(text); // Regorxxx <- Code cleanup ->
+				text = text.replace(/&/g, '&&');
+				if (text != tooltip.Text) { this.deactivateTooltip(); }
+				if (!trace1 && !trace2 && !trace3 && !img.labels.hide || !item.tt[1] && !item.tt[2] && !item.tt[3]) {
+					this.deactivateTooltip();
+					return;
 				}
 				break;
 			}
+			// Regorxxx ->
 		}
 		this.activateTooltip(text);
 		timer.tooltip();
@@ -1294,7 +1289,7 @@ class Populate {
 						} else {
 							gr.FillSolidRect(sel_x, item_y, sel_w + ui.l.w, ui.l.w, ui.col.bgSelframe);
 							gr.FillSolidRect(sel_x, item_y + ui.row.h, sel_w + ui.l.w, ui.l.w, ui.col.bgSelframe);
-							if (!this.highlight.nowPlaying) gr.FillSolidRect(bar_x, item_y, ui.sz.sideMarker, ui.row.h, ui.col.sideMarker);
+							if (!this.highlight.nowPlaying) { gr.FillSolidRect(bar_x, item_y, ui.sz.sideMarker, ui.row.h, ui.col.sideMarker); }
 						}
 					} else {
 						if (this.highlight.row || !this.fullLineSelection) {
@@ -1302,7 +1297,7 @@ class Populate {
 							gr.DrawRect(sel_x + Math.floor(ui.l.w / 2), item_y, sel_w, ui.row.h, ui.l.w, ui.col.bgSelframe);
 						} else {
 							gr.DrawRect(sel_x + Math.floor(ui.l.w / 2), item_y, sel_w, ui.row.h, ui.l.w, ui.col.bgSelframe);
-							if (!this.highlight.nowPlayingSidemarker) gr.FillSolidRect(bar_x, item_y, ui.sz.sideMarker, ui.row.h, ui.col.sideMarker);
+							if (!this.highlight.nowPlayingSidemarker) { gr.FillSolidRect(bar_x, item_y, ui.sz.sideMarker, ui.row.h, ui.col.sideMarker); }
 						}
 					}
 				}
