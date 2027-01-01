@@ -1,5 +1,5 @@
 ﻿'use strict';
-//29/12/26
+//01/01/27
 
 /* global ui:readable, panel:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, search:readable, men:readable, vk:readable, lib:readable, popUpBox:readable, explorer:readable */
 /* global globSettings:readable, folders:readable */
@@ -956,6 +956,7 @@ class MenuItems {
 					{ name: 'Artist photos [labels right]', idx: 8, separator: true },
 					{ name: 'Album art size +', idx: 9, flags: ppt.thumbNailSize == 7 || !panel.imgView || ppt.albumArtFlowMode ? MF_GRAYED : MF_STRING },
 					{ name: 'Album art size -', idx: 10, flags: ppt.thumbNailSize == 0 || !panel.imgView || ppt.albumArtFlowMode ? MF_GRAYED : MF_STRING, separator: true },
+					{ name: 'Wall of covers', idx: 19, separator: true },
 					{ name: 'Flow mode', idx: 11 }
 
 				].forEach((v) => menu.newItem({

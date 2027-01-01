@@ -1,5 +1,5 @@
 ﻿'use strict';
-//14/12/26
+//01/01/27
 
 /* global ui:readable, ppt:readable, pop:readable, but:readable, $:readable, sbar:readable, img:readable, lib:readable, popUpBox:readable, pluralize:readable, sync:readable, search:readable, timer:readable */
 /* global dropMask:readable, DT_RIGHT:readable, DT_CENTER:readable, DT_VCENTER:readable, DT_SINGLELINE:readable, DT_NOPREFIX:readable, DT_END_ELLIPSIS:readable, DT_CALCRECT:readable, DT_NOCLIP:readable, MK_CONTROL:readable */
@@ -1754,6 +1754,58 @@ class Panel {
 						// Art
 						this.imgView = ppt.albumArtShow = false;
 						this.load();
+					}
+				};
+				caption = 'Quick Setup: Search window (playlists)';
+				prompt = 'This changes various options on the display and art tabs, views and source settings.\n\nContinue?';
+				break;
+			}
+			case 19: { // Wall of covers
+				applySettings = (status, confirmed) => {
+					if (confirmed) {
+						// Behaviour
+						ppt.rootNode = 1;
+						ppt.itemShowStatistics = pop.getStatisticsIdxByName('Rating');
+						// UI
+						ui.sbar.type = 1;
+						ppt.sbarType = 1;
+						ppt.sbarShow = 1;
+						ppt.highLightActivePlaylist = ppt.highLightNowplaying = true;
+						// Art
+						ppt.albumArtLabelType = 0;
+						ppt.itemOverlayType = img.getOverlayIdxByType('playing'); // Regorxxx <- New overlay styles ->
+						this.imgView = ppt.albumArtShow = true;
+						ppt.albumArtFlowMode = false;
+						ppt.imgStyleFront = 1;
+						ppt.thumbNailSize = 2;
+						ppt.albumArtGrpLevel = 0;
+						ppt.albumArtNodeCollage = true;
+						ppt.itemOverlayVAlign = ppt.itemOverlayHAlign = 0;
+						ppt.itemOverlayCountForce = true;
+						ppt.thumbNailGapStnd = 0;
+						ppt.thumbNailGapCompact = 0;
+						ppt.thumbNailGapMod = 0;
+						ppt.imgFrontRefl = 0;
+						ppt.imgBackRefl = 0;
+						ppt.imgDiscRefl = 0;
+						ppt.imgIconRefl = 0;
+						ppt.imgArtistRefl = 0;
+						ppt.imgTf1Refl = 0;
+						ppt.imgTf2Refl = 0;
+						ppt.imgFrontShadow = 0;
+						ppt.imgBackShadow = 0;
+						ppt.imgDiscShadow = 0;
+						ppt.imgIconShadow = 0;
+						ppt.imgArtistShadow = 0;
+						ppt.imgTf1Shadow = 0;
+						ppt.imgTf2Shadow = 0;
+						ppt.imgFrontZoom = 0;
+						ppt.imgBackZoom = 0;
+						ppt.imgDiscZoom = 0;
+						ppt.imgIconZoom = 0;
+						ppt.imgArtistZoom = 0;
+						ppt.imgTf1Zoom = 0;
+						ppt.imgTf2Zoom = 0;
 					}
 				};
 				caption = 'Quick Setup: Search window (playlists)';

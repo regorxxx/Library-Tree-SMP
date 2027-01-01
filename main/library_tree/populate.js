@@ -1844,6 +1844,11 @@ class Populate {
 	getCurrentStatistic() {
 		return this.statistics[this.statisticsShow];
 	}
+
+	getStatisticsIdxByName(name) {
+		return this.statistics.findIndex((s) => s.name.toLowerCase() === name.toLowerCase()) || 0;
+	}
+
 	// Regorxxx ->
 
 	// Regorxxx <- Preserve tree sorting at selection
